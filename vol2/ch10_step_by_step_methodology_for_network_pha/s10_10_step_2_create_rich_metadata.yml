@@ -1,0 +1,74 @@
+# Source: Computational Pharmacology in Network Pharmacology (book)
+# Volume 2, Chapter 10: Step-by-Step Methodology for Network Pharmacology Research
+# Section: 10.10.4 Open Science and FAIR Principles > Making Data FAIR > Step 2: Create Rich Metadata
+# Source file: chapter_10_section_10_reproducible_research.md
+#
+# Illustrative teaching code extracted from the book. Adapt file paths,
+# package installs, and data inputs before running standalone.
+
+# metadata.yaml
+# FAIR metadata for network pharmacology study
+
+study:
+  title: "Multi-target network analysis of berberine in type 2 diabetes"
+  authors:
+    - name: "Salah Alshehade"
+      orcid: "0000-0002-XXXX-XXXX"
+      affiliation: "MAHSA University"
+      email: "salah_alsh@outlook.com"
+  
+  description: >
+    Network pharmacology study investigating multi-target mechanisms
+    of berberine in treating type 2 diabetes mellitus. Integrates
+    drug-target predictions, protein-protein interactions, and
+    pathway enrichment analysis.
+  
+  keywords:
+    - network pharmacology
+    - berberine
+    - type 2 diabetes
+    - AMPK
+    - multi-target therapy
+  
+  dates:
+    created: "2024-01-15"
+    updated: "2024-02-13"
+    published: "2024-06-01"
+  
+  license:
+    code: "MIT"
+    data: "CC-BY-4.0"
+    url: "https://creativecommons.org/licenses/by/4.0/"
+
+data:
+  - name: "Drug-target interactions"
+    format: "CSV"
+    size: "245 KB"
+    source: "DrugBank v5.1.9"
+    date_accessed: "2024-01-15"
+    
+  - name: "Protein-protein interactions"
+    format: "TSV"
+    size: "12.3 MB"
+    source: "STRING v11.5"
+    confidence_threshold: 0.7
+    
+  - name: "Integrated network"
+    format: "GraphML"
+    size: "1.2 MB"
+    nodes: 1247
+    edges: 3456
+
+software:
+  - name: "NetworkX"
+    version: "3.1"
+    citation: "https://doi.org/10.25080/Majora-92bf1922-011"
+    
+  - name: "Custom analysis scripts"
+    repository: "https://github.com/yourusername/berberine-analysis"
+    doi: "10.5281/zenodo.XXXXXXX"
+
+reproducibility:
+  docker_image: "yourusername/berberine-analysis:1.0"
+  workflow_manager: "Snakemake 7.32.4"
+  computational_environment: "envs/network.yaml"

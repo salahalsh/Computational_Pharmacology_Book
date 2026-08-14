@@ -1,0 +1,25 @@
+# Source: Computational Pharmacology in Network Pharmacology (book)
+# Volume 2, Chapter 10: Step-by-Step Methodology for Network Pharmacology Research
+# Section: 10.10.3 Workflow Management Systems > Snakemake Workflow
+# Source file: chapter_10_section_10_reproducible_research.md
+#
+# Illustrative teaching code extracted from the book. Adapt file paths,
+# package installs, and data inputs before running standalone.
+
+# Configuration for Network Pharmacology Analysis
+
+# Database versions
+databases:
+  drugbank_version: "5.1.9"
+  string_version: "11.5"
+
+# Analysis parameters
+species: 9606  # Human
+drug_name: "Berberine"
+string_confidence: 0.7
+enrichment_fdr: 0.05
+plot_top_pathways: 20
+
+# Computational resources
+threads: 8
+memory_gb: 16

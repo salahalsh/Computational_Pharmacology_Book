@@ -1,0 +1,59 @@
+# Source: Computational Pharmacology in Network Pharmacology (book)
+# Volume 2, Chapter 10: Step-by-Step Methodology for Network Pharmacology Research
+# Section: 10.10.2 Docker Containers for Computational Environments > Docker Compose for Multi-Container Setup
+# Source file: chapter_10_section_10_reproducible_research.md
+#
+# Illustrative teaching code extracted from the book. Adapt file paths,
+# package installs, and data inputs before running standalone.
+
+# Docker Compose for Network Pharmacology Pipeline
+version: '3.8'
+
+services:
+  # Analysis environment
+  analysis:
+    build: .
+    image: berberine-analysis:1.0
+    container_name: network_analysis
+    volumes:
+      - ./data:/analysis/data
+      - ./results:/analysis/results
+      - ./scripts:/analysis/scripts
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: python scripts/run_pipeline.py
+  
+  # Jupyter notebook server
+  jupyter:
+    build: .
+    image: berberine-analysis:1.0
+    container_name: jupyter_notebook
+    ports:
+      - "8888:8888"
+    volumes:
+      - ./notebooks:/analysis/notebooks
+      - ./data:/analysis/data
+    command: >
+      jupyter notebook
+      --ip=0.0.0.0
+      --port=8888
+      --no-browser
+      --allow-root
+      --NotebookApp.token=''
+  
+  # RStudio server (for R analyses)
+  rstudio:
+    image: rocker/rstudio:4.3.2
+    container_name: rstudio_server
+    ports:
+      - "8787:8787"
+    volumes:
+      - ./R_scripts:/home/rstudio/scripts
+      - ./data:/home/rstudio/data
+    environment:
+      - PASSWORD=rstudio123
+
+# Usage:
+# Start all services: docker-compose up -d
+# Stop all services: docker-compose down
+# View logs: docker-compose logs -f
