@@ -77,6 +77,6 @@ Code extracted from Volume 1 of *Computational Pharmacology in Network Pharmacol
 | [`s5_7_rest_api_with_flask.py`](./s5_7_rest_api_with_flask.py) | Python | 5.7 Practical Tutorial: Graph Neural Networks for Drug-Protein Networks > 5.7.10 Deployment and Production Considerations > REST API with Flask | 55 |
 | [`s5_7_trainvaltest_split.py`](./s5_7_trainvaltest_split.py) | Python | 5.7 Practical Tutorial: Graph Neural Networks for Drug-Protein Networks > 5.7.1 Dataset Preparation > Train/Val/Test Split | 30 |
 
-> Code here is illustrative teaching material extracted directly from the book's text. Each file's header comment records the exact book section it came from. Paths, credentials, and data files referenced in the code are placeholders — adapt them before running.
+> Code here is illustrative teaching material extracted directly from the book's text. Each file's header comment records the exact book section it came from. Paths, credentials, and data files referenced in the code are placeholders - adapt them before running.
 
 [← Back to repository index](../../README.md)

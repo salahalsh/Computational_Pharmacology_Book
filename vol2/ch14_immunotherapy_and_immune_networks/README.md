@@ -11,6 +11,6 @@ Code extracted from Volume 2 of *Computational Pharmacology in Network Pharmacol
 | [`s14_5_1453_the_microbiome_as_a_cycle_mod.py`](./s14_5_1453_the_microbiome_as_a_cycle_mod.py) | Python | 14.5 Microbiome-Immune-Drug Networks > 14.5.3 The Microbiome as a Cycle Modulator | 30 |
 | [`s14_6_1464_network_optimization_maximizi.py`](./s14_6_1464_network_optimization_maximizi.py) | Python | 14.6 Integrated Case Study: Optimizing Checkpoint Combinations > 14.6.4 Network Optimization: Maximizing Net Benefit | 21 |
 
-> Code here is illustrative teaching material extracted directly from the book's text. Each file's header comment records the exact book section it came from. Paths, credentials, and data files referenced in the code are placeholders — adapt them before running.
+> Code here is illustrative teaching material extracted directly from the book's text. Each file's header comment records the exact book section it came from. Paths, credentials, and data files referenced in the code are placeholders - adapt them before running.
 
 [← Back to repository index](../../README.md)

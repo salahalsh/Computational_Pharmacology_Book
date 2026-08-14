@@ -11,6 +11,6 @@ Code extracted from Volume 2 of *Computational Pharmacology in Network Pharmacol
 | [`s16_5_1652_modeling_cost_effectiveness.py`](./s16_5_1652_modeling_cost_effectiveness.py) | Python | 16.5 Health Economics and Implementation Science > 16.5.2 Modeling Cost-Effectiveness | 31 |
 | [`s16_6_1662_catching_an_emerging_signal_a.py`](./s16_6_1662_catching_an_emerging_signal_a.py) | Python | 16.6 Case Study: Post-Market Surveillance Using Network Analysis > 16.6.2 Catching an Emerging Signal, and a Hidden Syndrome | 42 |
 
-> Code here is illustrative teaching material extracted directly from the book's text. Each file's header comment records the exact book section it came from. Paths, credentials, and data files referenced in the code are placeholders — adapt them before running.
+> Code here is illustrative teaching material extracted directly from the book's text. Each file's header comment records the exact book section it came from. Paths, credentials, and data files referenced in the code are placeholders - adapt them before running.
 
 [← Back to repository index](../../README.md)

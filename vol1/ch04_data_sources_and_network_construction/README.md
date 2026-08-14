@@ -116,6 +116,6 @@ Code extracted from Volume 1 of *Computational Pharmacology in Network Pharmacol
 | [`s4_5_protein_id_conversion.R`](./s4_5_protein_id_conversion.R) | R | 4.5 Integration of Heterogeneous Data Sources > 4.5.3 Annotation Mapping and ID Conversion > Protein ID Conversion | 12 |
 | [`s4_5_public_database_integration.R`](./s4_5_public_database_integration.R) | R | 4.5 Integration of Heterogeneous Data Sources > 4.5.4 Cross-Study Integration and Meta-Analysis > Public Database Integration | 31 |
 
-> Code here is illustrative teaching material extracted directly from the book's text. Each file's header comment records the exact book section it came from. Paths, credentials, and data files referenced in the code are placeholders — adapt them before running.
+> Code here is illustrative teaching material extracted directly from the book's text. Each file's header comment records the exact book section it came from. Paths, credentials, and data files referenced in the code are placeholders - adapt them before running.
 
 [← Back to repository index](../../README.md)

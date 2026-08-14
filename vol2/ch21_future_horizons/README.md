@@ -11,6 +11,6 @@ Code extracted from Volume 2 of *Computational Pharmacology in Network Pharmacol
 | [`s21_5_2152_modeling_rapid_pandemic_respo.py`](./s21_5_2152_modeling_rapid_pandemic_respo.py) | Python | 21.5 Global Health Equity, Access, and Pandemic Preparedness > 21.5.2 Modeling Rapid Pandemic Response | 33 |
 | [`s21_6_2162_modeling_the_convergence.py`](./s21_6_2162_modeling_the_convergence.py) | Python | 21.6 The Next Decade: A Synthesis (2026-2036) > 21.6.2 Modeling the Convergence | 28 |
 
-> Code here is illustrative teaching material extracted directly from the book's text. Each file's header comment records the exact book section it came from. Paths, credentials, and data files referenced in the code are placeholders — adapt them before running.
+> Code here is illustrative teaching material extracted directly from the book's text. Each file's header comment records the exact book section it came from. Paths, credentials, and data files referenced in the code are placeholders - adapt them before running.
 
 [← Back to repository index](../../README.md)

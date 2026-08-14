@@ -11,6 +11,6 @@ Code extracted from Volume 2 of *Computational Pharmacology in Network Pharmacol
 | [`s18_5_1852_why_co_development_enriches_t.py`](./s18_5_1852_why_co_development_enriches_t.py) | Python | 18.5 Companion Diagnostics and Model-Informed Drug Development > 18.5.2 Why Co-Development Enriches Trials | 21 |
 | [`s18_6_1863_a_regulatory_readiness_scorec.py`](./s18_6_1863_a_regulatory_readiness_scorec.py) | Python | 18.6 Case Study: Regulatory Translation of a Network-Derived Therapy > 18.6.3 A Regulatory-Readiness Scorecard | 28 |
 
-> Code here is illustrative teaching material extracted directly from the book's text. Each file's header comment records the exact book section it came from. Paths, credentials, and data files referenced in the code are placeholders — adapt them before running.
+> Code here is illustrative teaching material extracted directly from the book's text. Each file's header comment records the exact book section it came from. Paths, credentials, and data files referenced in the code are placeholders - adapt them before running.
 
 [← Back to repository index](../../README.md)

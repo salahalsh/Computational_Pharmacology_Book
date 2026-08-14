@@ -11,6 +11,6 @@ Code extracted from Volume 2 of *Computational Pharmacology in Network Pharmacol
 | [`s19_5_1952_t_shaped_researchers_and_resi.py`](./s19_5_1952_t_shaped_researchers_and_resi.py) | Python | 19.5 Training the Next Generation > 19.5.2 T-Shaped Researchers and Resilience | 19 |
 | [`s19_6_1963_modeling_the_collaboration_ne.py`](./s19_6_1963_modeling_the_collaboration_ne.py) | Python | 19.6 Case Study: Global Collaboration Networks > 19.6.3 Modeling the Collaboration Network | 22 |
 
-> Code here is illustrative teaching material extracted directly from the book's text. Each file's header comment records the exact book section it came from. Paths, credentials, and data files referenced in the code are placeholders — adapt them before running.
+> Code here is illustrative teaching material extracted directly from the book's text. Each file's header comment records the exact book section it came from. Paths, credentials, and data files referenced in the code are placeholders - adapt them before running.
 
 [← Back to repository index](../../README.md)

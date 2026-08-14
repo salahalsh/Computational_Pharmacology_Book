@@ -11,6 +11,6 @@ Code extracted from Volume 2 of *Computational Pharmacology in Network Pharmacol
 | [`s13_5_1354_detecting_niches_by_neighborh.py`](./s13_5_1354_detecting_niches_by_neighborh.py) | Python | 13.5 Single-Cell and Spatial Networks in Cancer > 13.5.4 Detecting Niches by Neighborhood Enrichment | 37 |
 | [`s13_6_1365_a_worked_model_predicting_the.py`](./s13_6_1365_a_worked_model_predicting_the.py) | Python | 13.6 Integrated Case Study: Network Resistance in EGFR-Mutant Lung Cancer > 13.6.5 A Worked Model: Predicting the Effective Combination | 28 |
 
-> Code here is illustrative teaching material extracted directly from the book's text. Each file's header comment records the exact book section it came from. Paths, credentials, and data files referenced in the code are placeholders — adapt them before running.
+> Code here is illustrative teaching material extracted directly from the book's text. Each file's header comment records the exact book section it came from. Paths, credentials, and data files referenced in the code are placeholders - adapt them before running.
 
 [← Back to repository index](../../README.md)

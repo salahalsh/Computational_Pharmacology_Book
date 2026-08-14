@@ -16,6 +16,6 @@ Code extracted from Volume 1 of *Computational Pharmacology in Network Pharmacol
 | [`s9_4_essential_design_elements.py`](./s9_4_essential_design_elements.py) | Python | 9.4 In Vivo Validation: The Translation Challenge > 9.4.3 Rigorous Experimental Design: Addressing the Reproducibility Crisis > Essential Design Elements | 15 |
 | [`s9_5_954_python_implementation_integrat.py`](./s9_5_954_python_implementation_integrat.py) | Python | 9.5 Multi-Tier Validation Integration and Case Studies > 9.5.4 Python Implementation: Integrated Validation Dashboard | 492 |
 
-> Code here is illustrative teaching material extracted directly from the book's text. Each file's header comment records the exact book section it came from. Paths, credentials, and data files referenced in the code are placeholders — adapt them before running.
+> Code here is illustrative teaching material extracted directly from the book's text. Each file's header comment records the exact book section it came from. Paths, credentials, and data files referenced in the code are placeholders - adapt them before running.
 
 [← Back to repository index](../../README.md)

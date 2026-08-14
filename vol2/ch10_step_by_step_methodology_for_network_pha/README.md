@@ -164,6 +164,6 @@ Code extracted from Volume 2 of *Computational Pharmacology in Network Pharmacol
 | [`step_7_synergy_prediction.py`](./step_7_synergy_prediction.py) | Python | Tutorial 1: Traditional Chinese Medicine Formula > Step 7: Synergy Prediction | 47 |
 | [`usage.sh`](./usage.sh) | Shell | Usage | 2 |
 
-> Code here is illustrative teaching material extracted directly from the book's text. Each file's header comment records the exact book section it came from. Paths, credentials, and data files referenced in the code are placeholders — adapt them before running.
+> Code here is illustrative teaching material extracted directly from the book's text. Each file's header comment records the exact book section it came from. Paths, credentials, and data files referenced in the code are placeholders - adapt them before running.
 
 [← Back to repository index](../../README.md)

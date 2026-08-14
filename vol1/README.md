@@ -1,4 +1,4 @@
-# Volume 1 — Foundations of Network Pharmacology
+# Volume 1: Foundations of Network Pharmacology
 
 | Chapter | Files | Directory |
 |---|---|---|

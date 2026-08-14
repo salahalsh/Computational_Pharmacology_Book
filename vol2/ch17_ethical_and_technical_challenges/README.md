@@ -11,6 +11,6 @@ Code extracted from Volume 2 of *Computational Pharmacology in Network Pharmacol
 | [`s17_5_1752_modeling_identifier_harmoniza.py`](./s17_5_1752_modeling_identifier_harmoniza.py) | Python | 17.5 Data Standardization, Interoperability, and Open Science > 17.5.2 Modeling Identifier Harmonization | 25 |
 | [`s17_6_1763_a_trustworthiness_scorecard.py`](./s17_6_1763_a_trustworthiness_scorecard.py) | Python | 17.6 Case Study: Building a Trustworthy Network-Pharmacology Pipeline > 17.6.3 A Trustworthiness Scorecard | 29 |
 
-> Code here is illustrative teaching material extracted directly from the book's text. Each file's header comment records the exact book section it came from. Paths, credentials, and data files referenced in the code are placeholders — adapt them before running.
+> Code here is illustrative teaching material extracted directly from the book's text. Each file's header comment records the exact book section it came from. Paths, credentials, and data files referenced in the code are placeholders - adapt them before running.
 
 [← Back to repository index](../../README.md)

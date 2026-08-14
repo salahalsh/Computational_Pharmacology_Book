@@ -1,4 +1,4 @@
-# Computational Pharmacology in Network Pharmacology — Code Repository
+# Computational Pharmacology in Network Pharmacology: Code Repository
 
 Companion code repository for the two-volume book *Computational Pharmacology in Network Pharmacology* (Salah A. Alshehade). Every runnable code listing referenced in the book text lives here, one file per listing, organized by volume and chapter to mirror the book's own structure.
 
@@ -17,14 +17,14 @@ vol2/                     Volume 2 chapters (Applications & Translation)
     ...
 ```
 
-Every extracted file carries a header comment naming its exact book volume, chapter, section trail, and source markdown file — so you can always trace a listing back to where it's discussed in the text, and vice versa (the book cites the corresponding file path for each listing it no longer reproduces in full).
+Every extracted file carries a header comment naming its exact book volume, chapter, section trail, and source markdown file - so you can always trace a listing back to where it's discussed in the text, and vice versa (the book cites the corresponding file path for each listing it no longer reproduces in full).
 
 ## Volumes
 
 | Volume | Chapters with code | Files |
 |---|---|---|
-| [Volume 1 — Foundations of Network Pharmacology](./vol1/README.md) | 6 | 307 |
-| [Volume 2 — Applications, Case Studies, and Clinical Translation](./vol2/README.md) | 11 | 242 |
+| [Volume 1: Foundations of Network Pharmacology](./vol1/README.md) | 6 | 307 |
+| [Volume 2: Applications, Case Studies, and Clinical Translation](./vol2/README.md) | 11 | 242 |
 
 ## Full chapter index
 
@@ -52,10 +52,10 @@ Every extracted file carries a header comment naming its exact book volume, chap
 
 This is teaching code extracted directly from the book's prose to keep the printed/digital text readable. It is written to illustrate a method, not as a maintained software package:
 
-- File paths, database credentials, and input data referenced in the code are placeholders from the book's worked examples — replace them with your own.
+- File paths, database credentials, and input data referenced in the code are placeholders from the book's worked examples - replace them with your own.
 - Python listings generally assume the standard scientific-Python stack (`networkx`, `pandas`, `numpy`, `scikit-learn`, `scipy`) plus domain packages named in each file's imports (e.g. `powerlaw`, `python-louvain`, `goatools`); install what a given file imports.
 - R listings assume Bioconductor/CRAN packages named in their `library()` calls.
-- Some chapters' `README.md` also link Markdown templates (JOSS paper templates, reporting-checklist templates) rather than executable code — these are marked accordingly in that chapter's file table.
+- Some chapters' `README.md` also link Markdown templates (JOSS paper templates, reporting-checklist templates) rather than executable code - these are marked accordingly in that chapter's file table.
 
 ## Citing this repository
 

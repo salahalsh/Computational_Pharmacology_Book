@@ -34,6 +34,6 @@ Code extracted from Volume 2 of *Computational Pharmacology in Network Pharmacol
 | [`s12_7_1277_stage_5_compound_target_pathw.py`](./s12_7_1277_stage_5_compound_target_pathw.py) | Python | 12.7 Integrated Case Study: Network Pharmacology of a Multi-Herb TCM Formula for MAFLD > 12.7.7 Stage 5: Compound-Target-Pathway Network Integration | 27 |
 | [`s12_7_1278_stage_6_molecular_docking_val.py`](./s12_7_1278_stage_6_molecular_docking_val.py) | Python | 12.7 Integrated Case Study: Network Pharmacology of a Multi-Herb TCM Formula for MAFLD > 12.7.8 Stage 6: Molecular Docking Validation | 36 |
 
-> Code here is illustrative teaching material extracted directly from the book's text. Each file's header comment records the exact book section it came from. Paths, credentials, and data files referenced in the code are placeholders — adapt them before running.
+> Code here is illustrative teaching material extracted directly from the book's text. Each file's header comment records the exact book section it came from. Paths, credentials, and data files referenced in the code are placeholders - adapt them before running.
 
 [← Back to repository index](../../README.md)

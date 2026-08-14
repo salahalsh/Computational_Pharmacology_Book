@@ -56,6 +56,6 @@ Code extracted from Volume 1 of *Computational Pharmacology in Network Pharmacol
 | [`s7_5_step_61_summarize_key_findings.py`](./s7_5_step_61_summarize_key_findings.py) | Python | 7.5 Practical Tutorial: Building Spatial Networks from Visium Data > Part 6: Interpretation & Export (20 minutes) > Step 6.1: Summarize Key Findings | 57 |
 | [`s7_5_step_62_export_results.py`](./s7_5_step_62_export_results.py) | Python | 7.5 Practical Tutorial: Building Spatial Networks from Visium Data > Part 6: Interpretation & Export (20 minutes) > Step 6.2: Export Results | 71 |
 
-> Code here is illustrative teaching material extracted directly from the book's text. Each file's header comment records the exact book section it came from. Paths, credentials, and data files referenced in the code are placeholders — adapt them before running.
+> Code here is illustrative teaching material extracted directly from the book's text. Each file's header comment records the exact book section it came from. Paths, credentials, and data files referenced in the code are placeholders - adapt them before running.
 
 [← Back to repository index](../../README.md)

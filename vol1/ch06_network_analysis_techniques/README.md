@@ -46,6 +46,6 @@ Code extracted from Volume 1 of *Computational Pharmacology in Network Pharmacol
 | [`s6_5_node_visual_encoding.py`](./s6_5_node_visual_encoding.py) | Python | 6.5 Network Visualization and Interpretation > 6.5.2 Visual Encoding: Color, Size, and Edge Attributes > Node Visual Encoding | 61 |
 | [`s6_5_using_plotly_for_interactive_netwo.py`](./s6_5_using_plotly_for_interactive_netwo.py) | Python | 6.5 Network Visualization and Interpretation > 6.5.5 Interactive Visualization Tools > Using Plotly for Interactive Networks | 90 |
 
-> Code here is illustrative teaching material extracted directly from the book's text. Each file's header comment records the exact book section it came from. Paths, credentials, and data files referenced in the code are placeholders — adapt them before running.
+> Code here is illustrative teaching material extracted directly from the book's text. Each file's header comment records the exact book section it came from. Paths, credentials, and data files referenced in the code are placeholders - adapt them before running.
 
 [← Back to repository index](../../README.md)

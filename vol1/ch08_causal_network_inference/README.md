@@ -26,6 +26,6 @@ Code extracted from Volume 1 of *Computational Pharmacology in Network Pharmacol
 | [`s8_6_implementation_2_instrumental_vari.py`](./s8_6_implementation_2_instrumental_vari.py) | Python | 8.6 Causal Inference Limitations and Best Practices > 8.6.4 Python Implementation: Sensitivity Analyses > Implementation 2: Instrumental Variable Strength (F-statistic) | 91 |
 | [`s8_6_implementation_3_leave_one_out_for.py`](./s8_6_implementation_3_leave_one_out_for.py) | Python | 8.6 Causal Inference Limitations and Best Practices > 8.6.4 Python Implementation: Sensitivity Analyses > Implementation 3: Leave-One-Out for Influential Outliers | 142 |
 
-> Code here is illustrative teaching material extracted directly from the book's text. Each file's header comment records the exact book section it came from. Paths, credentials, and data files referenced in the code are placeholders — adapt them before running.
+> Code here is illustrative teaching material extracted directly from the book's text. Each file's header comment records the exact book section it came from. Paths, credentials, and data files referenced in the code are placeholders - adapt them before running.
 
 [← Back to repository index](../../README.md)

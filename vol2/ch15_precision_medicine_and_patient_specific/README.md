@@ -11,6 +11,6 @@ Code extracted from Volume 2 of *Computational Pharmacology in Network Pharmacol
 | [`s15_5_1554_shared_modules_and_network_ba.py`](./s15_5_1554_shared_modules_and_network_ba.py) | Python | 15.5 Applications in Neurodegenerative and Autoimmune Diseases > 15.5.4 Shared Modules and Network-Based Repurposing | 40 |
 | [`s15_6_1563_the_decision_support_engine.py`](./s15_6_1563_the_decision_support_engine.py) | Python | 15.6 Case Study: Personalized Treatment for Rheumatoid Arthritis > 15.6.3 The Decision-Support Engine | 42 |
 
-> Code here is illustrative teaching material extracted directly from the book's text. Each file's header comment records the exact book section it came from. Paths, credentials, and data files referenced in the code are placeholders — adapt them before running.
+> Code here is illustrative teaching material extracted directly from the book's text. Each file's header comment records the exact book section it came from. Paths, credentials, and data files referenced in the code are placeholders - adapt them before running.
 
 [← Back to repository index](../../README.md)

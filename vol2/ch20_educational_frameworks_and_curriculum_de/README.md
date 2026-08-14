@@ -11,6 +11,6 @@ Code extracted from Volume 2 of *Computational Pharmacology in Network Pharmacol
 | [`s20_5_2052_modeling_decay_and_refreshers.py`](./s20_5_2052_modeling_decay_and_refreshers.py) | Python | 20.5 Continuing Education and Lifelong Learning > 20.5.2 Modeling Decay and Refreshers | 26 |
 | [`s20_6_2062_simulating_course_outcomes.py`](./s20_6_2062_simulating_course_outcomes.py) | Python | 20.6 Case Study: Designing a Network-Pharmacology Course > 20.6.2 Simulating Course Outcomes | 28 |
 
-> Code here is illustrative teaching material extracted directly from the book's text. Each file's header comment records the exact book section it came from. Paths, credentials, and data files referenced in the code are placeholders — adapt them before running.
+> Code here is illustrative teaching material extracted directly from the book's text. Each file's header comment records the exact book section it came from. Paths, credentials, and data files referenced in the code are placeholders - adapt them before running.
 
 [← Back to repository index](../../README.md)
