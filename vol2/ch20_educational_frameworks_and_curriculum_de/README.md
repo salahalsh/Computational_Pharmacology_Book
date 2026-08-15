@@ -1,6 +1,6 @@
 # Chapter 20: Educational Frameworks and Curriculum Development
 
-Code extracted from Volume 2 of *Computational Pharmacology in Network Pharmacology*. 6 file(s), covering 6 source section(s) of the chapter.
+Code extracted from *Computational Pharmacology in Network Pharmacology*, Chapter 20. 6 file(s), covering 6 source section(s) of the chapter.
 
 | File | Language | Book section | Lines |
 |---|---|---|---|

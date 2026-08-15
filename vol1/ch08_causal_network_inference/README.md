@@ -1,6 +1,6 @@
 # Chapter 8: Causal Network Inference
 
-Code extracted from Volume 1 of *Computational Pharmacology in Network Pharmacology*. 21 file(s), covering 6 source section(s) of the chapter.
+Code extracted from *Computational Pharmacology in Network Pharmacology*, Chapter 8. 21 file(s), covering 6 source section(s) of the chapter.
 
 | File | Language | Book section | Lines |
 |---|---|---|---|

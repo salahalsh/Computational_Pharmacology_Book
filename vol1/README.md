@@ -1,4 +1,4 @@
-# Volume 1: Foundations of Network Pharmacology
+# Chapters 1-9: Foundations, Tools, and Methodologies
 
 | Chapter | Files | Directory |
 |---|---|---|

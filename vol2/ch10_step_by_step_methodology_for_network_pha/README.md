@@ -1,6 +1,6 @@
 # Chapter 10: Step-by-Step Methodology for Network Pharmacology Research
 
-Code extracted from Volume 2 of *Computational Pharmacology in Network Pharmacology*. 159 file(s), covering 9 source section(s) of the chapter.
+Code extracted from *Computational Pharmacology in Network Pharmacology*, Chapter 10. 159 file(s), covering 9 source section(s) of the chapter.
 
 | File | Language | Book section | Lines |
 |---|---|---|---|

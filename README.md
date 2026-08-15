@@ -1,30 +1,32 @@
 # Computational Pharmacology in Network Pharmacology: Code Repository
 
-Companion code repository for the two-volume book *Computational Pharmacology in Network Pharmacology* (Salah A. Alshehade). Every runnable code listing referenced in the book text lives here, one file per listing, organized by volume and chapter to mirror the book's own structure.
+Companion code repository for the book *Computational Pharmacology in Network Pharmacology* (Salah A. Alshehade), a single 21-chapter work in five parts. Every runnable code listing referenced in the book text lives here, one file per listing, organized by chapter to mirror the book's own structure.
 
 **549 files, ~30,848 lines** across Python (373), R (110), Shell (55), YAML (4), Template (Markdown) (3), bibtex (2), Dockerfile (1), Groovy (1).
 
 ## How this repository is organized
 
 ```
-vol1/                     Volume 1 chapters (Foundations)
+vol1/                     Chapters 1-9 (Foundations, Tools, and Methodologies) - a working-
+                           directory split only, not a book-structure division
   ch04_.../                One folder per chapter, numbered to match the book
     README.md              Index of every file in this chapter, with book section refs
     s4_2_....py             One file per code listing; filename starts with its
                             book section number (e.g. s4_2 = Section 4.2)
-vol2/                     Volume 2 chapters (Applications & Translation)
+vol2/                     Chapters 10-21 (Applications, Case Studies, and Clinical
+                           Translation) - likewise a working-directory split only
   ch12_.../
     ...
 ```
 
-Every extracted file carries a header comment naming its exact book volume, chapter, section trail, and source markdown file - so you can always trace a listing back to where it's discussed in the text, and vice versa (the book cites the corresponding file path for each listing it no longer reproduces in full).
+Every extracted file carries a header comment naming its exact book chapter, section trail, and source markdown file - so you can always trace a listing back to where it's discussed in the text, and vice versa (the book cites the corresponding file path for each listing it no longer reproduces in full).
 
-## Volumes
+## Chapter groups
 
-| Volume | Chapters with code | Files |
+| Group | Chapters with code | Files |
 |---|---|---|
-| [Volume 1: Foundations of Network Pharmacology](./vol1/README.md) | 6 | 307 |
-| [Volume 2: Applications, Case Studies, and Clinical Translation](./vol2/README.md) | 11 | 242 |
+| [Chapters 1-9: Foundations, Tools, and Methodologies](./vol1/README.md) | 6 | 307 |
+| [Chapters 10-21: Applications, Case Studies, and Clinical Translation](./vol2/README.md) | 11 | 242 |
 
 ## Full chapter index
 

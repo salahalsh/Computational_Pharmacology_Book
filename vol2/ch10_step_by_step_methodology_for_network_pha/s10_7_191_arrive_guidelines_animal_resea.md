@@ -1,6 +1,6 @@
 <!--
 Source: Computational Pharmacology in Network Pharmacology (book)
-Volume 2, Chapter 10: Step-by-Step Methodology for Network Pharmacology Research
+Chapter 10: Step-by-Step Methodology for Network Pharmacology Research
 Section: 10.7 Reporting and Publication > 10.7.1 Step 19: Following Reporting Guidelines > 19.1 ARRIVE Guidelines (Animal Research)
 Source file: chapter_10_section_7_reporting_publication.md
 

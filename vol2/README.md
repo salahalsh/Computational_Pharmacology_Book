@@ -1,4 +1,4 @@
-# Volume 2: Applications, Case Studies, and Clinical Translation
+# Chapters 10-21: Applications, Case Studies, and Clinical Translation
 
 | Chapter | Files | Directory |
 |---|---|---|

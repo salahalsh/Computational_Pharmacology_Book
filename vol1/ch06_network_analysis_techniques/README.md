@@ -1,6 +1,6 @@
 # Chapter 6: Network Analysis Techniques
 
-Code extracted from Volume 1 of *Computational Pharmacology in Network Pharmacology*. 41 file(s), covering 5 source section(s) of the chapter.
+Code extracted from *Computational Pharmacology in Network Pharmacology*, Chapter 6. 41 file(s), covering 5 source section(s) of the chapter.
 
 | File | Language | Book section | Lines |
 |---|---|---|---|

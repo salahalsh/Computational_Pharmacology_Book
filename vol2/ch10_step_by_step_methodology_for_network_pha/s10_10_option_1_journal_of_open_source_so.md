@@ -1,6 +1,6 @@
 <!--
 Source: Computational Pharmacology in Network Pharmacology (book)
-Volume 2, Chapter 10: Step-by-Step Methodology for Network Pharmacology Research
+Chapter 10: Step-by-Step Methodology for Network Pharmacology Research
 Section: 10.10.4 Open Science and FAIR Principles > Publishing Analysis Code > Option 1: Journal of Open Source Software (JOSS)
 Source file: chapter_10_section_10_reproducible_research.md
 

@@ -1,6 +1,6 @@
 # Chapter 4: Data Sources and Network Construction
 
-Code extracted from Volume 1 of *Computational Pharmacology in Network Pharmacology*. 111 file(s), covering 4 source section(s) of the chapter.
+Code extracted from *Computational Pharmacology in Network Pharmacology*, Chapter 4. 111 file(s), covering 4 source section(s) of the chapter.
 
 | File | Language | Book section | Lines |
 |---|---|---|---|

@@ -1,6 +1,6 @@
 # Chapter 7: Spatial and Multi-Modal Network Analysis
 
-Code extracted from Volume 1 of *Computational Pharmacology in Network Pharmacology*. 51 file(s), covering 5 source section(s) of the chapter.
+Code extracted from *Computational Pharmacology in Network Pharmacology*, Chapter 7. 51 file(s), covering 5 source section(s) of the chapter.
 
 | File | Language | Book section | Lines |
 |---|---|---|---|

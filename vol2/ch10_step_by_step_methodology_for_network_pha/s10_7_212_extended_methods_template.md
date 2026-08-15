@@ -1,6 +1,6 @@
 <!--
 Source: Computational Pharmacology in Network Pharmacology (book)
-Volume 2, Chapter 10: Step-by-Step Methodology for Network Pharmacology Research
+Chapter 10: Step-by-Step Methodology for Network Pharmacology Research
 Section: 10.7 Reporting and Publication > 10.7.3 Step 21: Supplementary Material Preparation > 21.2 Extended Methods Template
 Source file: chapter_10_section_7_reporting_publication.md
 

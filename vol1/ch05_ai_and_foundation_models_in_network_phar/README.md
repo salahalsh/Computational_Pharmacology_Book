@@ -1,6 +1,6 @@
 # Chapter 5: AI and Foundation Models in Network Pharmacology
 
-Code extracted from Volume 1 of *Computational Pharmacology in Network Pharmacology*. 72 file(s), covering 6 source section(s) of the chapter.
+Code extracted from *Computational Pharmacology in Network Pharmacology*, Chapter 5. 72 file(s), covering 6 source section(s) of the chapter.
 
 | File | Language | Book section | Lines |
 |---|---|---|---|

@@ -1,6 +1,6 @@
 # Chapter 15: Precision Medicine and Patient-Specific Networks
 
-Code extracted from Volume 2 of *Computational Pharmacology in Network Pharmacology*. 6 file(s), covering 6 source section(s) of the chapter.
+Code extracted from *Computational Pharmacology in Network Pharmacology*, Chapter 15. 6 file(s), covering 6 source section(s) of the chapter.
 
 | File | Language | Book section | Lines |
 |---|---|---|---|
