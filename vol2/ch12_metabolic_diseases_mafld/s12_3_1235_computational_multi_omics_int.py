@@ -49,11 +49,22 @@ def snf(matrices, k=20, iters=20):
         return S / S.sum(axis=1, keepdims=True)
     S = [knn_kernel(W) for W in Ws]
     m = len(P)
+    n = Ws[0].shape[0]
     for _ in range(iters):
         P_new = []
         for i in range(m):
             others = sum(P[j] for j in range(m) if j != i) / (m - 1)
-            P_new.append(S[i] @ others @ S[i].T)
+            Pn = S[i] @ others @ S[i].T
+            # Wang 2014 restores self-similarity and renormalises on EVERY
+            # iteration. Without these two lines the status matrices diffuse
+            # toward uniform: after 20 iterations the fused matrix spanned
+            # max/min = 1.0019, so spectral clustering was partitioning noise
+            # and scored ARI 0.48, BELOW transcriptomics alone (0.74) and far
+            # below naive concatenation (0.94), directly under prose claiming
+            # fusion recovers what no single layer resolves.
+            Pn = Pn + np.eye(n)
+            Pn = Pn / Pn.sum(axis=1, keepdims=True)
+            P_new.append(Pn)
         P = [0.5*(Pn + Pn.T) for Pn in P_new]     # symmetrize
     return sum(P) / m
 
