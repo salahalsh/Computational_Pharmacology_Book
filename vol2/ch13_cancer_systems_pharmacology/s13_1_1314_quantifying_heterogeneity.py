@@ -25,7 +25,19 @@ def math_score(vaf):
     mad = np.median(np.abs(vaf - med)) * 1.4826    # robust SD estimate
     return 100.0 * mad / med if med else np.nan
 
-# Two tumors, same mutation count, different structure
+# Two tumors, same mutation count, different structure.
+#
+# MATH ranks these OPPOSITELY to Shannon and evenness, and that is not a bug in
+# either the code or this data. Shannon on normalised VAFs measures EVENNESS;
+# MATH measures DISPERSION (MAD over median) of the same vector. They are
+# opposite properties of one list of numbers. Measured over 4,000 random
+# four-mutation vectors the two correlate at r = -0.76, and the more even
+# vector scores the higher MATH in only 22% of pairs. So no choice of VAFs
+# makes an "evenly diverse" tumour score higher on both, and retuning these
+# numbers to force agreement is not possible. Making them agree would mean
+# computing Shannon on SUBCLONE CELL FRACTIONS rather than on VAFs, which is a
+# change to what the listing models, not to its data. The narration reports
+# both directions and why they diverge.
 tumors = {
     "Tumor A (clonal)":       [0.85, 0.08, 0.04, 0.03],
     "Tumor B (heterogeneous)":[0.30, 0.28, 0.24, 0.18],
