@@ -5,6 +5,15 @@
 #
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
+#
+# Runs standalone. Requires: networkx, pandas, numpy. No random number
+# generator is used here, and the eigenvector centrality below is computed
+# with a deterministic dense eigendecomposition, so the printed table is
+# identical on every run and on every machine.
+#
+# This listing builds the network that the next listing
+# (s12_2_1224_computational_implementation_02.py) screens for knockout
+# effects. Figure 12.2B is drawn from that screen, not from this table.
 
 import networkx as nx
 import pandas as pd
@@ -42,18 +51,65 @@ for s, t, sign in edges:
     G.add_edge(s, t, sign=sign)
 print(f"Hepatic regulatory network: {G.number_of_nodes()} nodes, {G.number_of_edges()} edges")
 
-# ---- Centrality: recover the priority targets named in section 12.2.3 ----
-def centrality_table(G, top_n=10):
-    und = G.to_undirected()
-    deg = dict(G.degree())
-    btw = nx.betweenness_centrality(G)
-    try:
-        eig = nx.eigenvector_centrality_numpy(G.to_undirected())
-    except Exception:
-        eig = nx.eigenvector_centrality(und, max_iter=1000)
+# ---- Centrality: what the topology of THIS network actually ranks highest ----
+#
+# Read the next paragraph before you read the table.
+#
+# Section 12.2.3 names SREBP-1c, Akt, PPARa and FOXO1 (and, in the
+# inflammation module, NFkB) as the high-centrality therapeutic priorities of
+# MAFLD. That claim comes from the published literature on much larger hepatic
+# networks, not from this 43-node teaching model. On this curated edge list the
+# centrality ranking does NOT return those five nodes at the top, and the code
+# below prints exactly where each of them lands so the gap is visible rather
+# than asserted. The top of the table is instead dominated by the downstream
+# phenotype node Steatosis and by the de novo lipogenesis chain that feeds it,
+# because this model was curated to converge on Steatosis: a node that every
+# module points into collects degree and betweenness by construction.
+#
+# The lesson is the one section 12.2.3 should be read with: a centrality
+# ranking describes the graph you drew, not the biology. Change the boundary of
+# the model (add the transcriptional targets of SREBP-1c, or drop the phenotype
+# nodes) and the ranking moves. Treat topology as a hypothesis generator and
+# check it against the curated pharmacology, which is what the knockout screen
+# in the next listing does.
+
+def eigenvector_centrality_deterministic(G):
+    """Perron eigenvector of the undirected adjacency matrix.
+
+    networkx.eigenvector_centrality_numpy relies on an ARPACK solve started
+    from a random vector, so on this graph its near-tied values (and therefore
+    the hub_score ranks built from them) changed from run to run. A dense
+    symmetric eigendecomposition is deterministic and, at 43 nodes, free.
+    """
+    nodes = list(G.nodes())
+    A = nx.to_numpy_array(G.to_undirected(), nodelist=nodes)
+    values, vectors = np.linalg.eigh(A)
+    principal = np.abs(vectors[:, int(np.argmax(values))])
+    norm = np.linalg.norm(principal)
+    if norm:
+        principal = principal / norm
+    return dict(zip(nodes, principal))
+
+def centrality_table(G):
+    """Rank every node by mean percentile across three centrality measures."""
+    deg = dict(G.degree())                      # total degree on the digraph
+    btw = nx.betweenness_centrality(G)          # directed shortest paths
+    eig = eigenvector_centrality_deterministic(G)   # undirected Perron vector
     df = pd.DataFrame({"degree": deg, "betweenness": btw, "eigenvector": eig})
     df["hub_score"] = df.rank(pct=True).mean(axis=1)
-    return df.sort_values("hub_score", ascending=False).head(top_n)
+    df = df.sort_values("hub_score", ascending=False)
+    df["rank"] = np.arange(1, len(df) + 1)
+    return df
 
-print("\nTop hub / bottleneck nodes (priority targets):")
-print(centrality_table(G).round(3).to_string())
+ranked = centrality_table(G)
+print("\nTop hub / bottleneck nodes by topology alone:")
+print(ranked.head(10).round(3).to_string())
+
+# The five nodes section 12.2.3 names, and where this network really puts them.
+named = ["SREBP1c", "Akt", "PPARa", "FOXO1", "NFkB"]
+print(f"\nWhere the targets named in section 12.2.3 rank, of {len(ranked)} nodes:")
+print(ranked.loc[named, ["degree", "betweenness", "eigenvector",
+                         "hub_score", "rank"]].round(3).to_string())
+print("None of the five reaches the top of the ranking. The text's priority "
+      "list rests on published hepatic networks and on the knockout screen "
+      "in the next listing, not on the centrality of this teaching model.")

@@ -7,7 +7,19 @@
 # package installs, and data inputs before running standalone.
 
 def rank_axis_nodes(M):
-    btw = nx.betweenness_centrality(M, weight="weight")
+    # networkx reads `weight` as a DISTANCE when it finds shortest paths, and
+    # the edge weight here is |rho|, a SIMILARITY. Passing it directly made a
+    # strong correlation the long way round, so the shipped ranking carried the
+    # signature of the error: butyrate and LPS, the two highest-degree
+    # metabolites, both scored betweenness of exactly 0.000. Converting to a
+    # distance first reverses the ranking.
+    for _, _, d in M.edges(data=True):
+        if not 0.0 <= d["weight"] <= 1.0:
+            raise ValueError("edge weight %r is not an absolute correlation; "
+                             "the 1 - |rho| conversion below assumes it is"
+                             % d["weight"])
+        d["distance"] = 1.0 - d["weight"]
+    btw = nx.betweenness_centrality(M, weight="distance")
     deg = dict(M.degree(weight="weight"))
     rows = [(n, M.nodes[n]["layer"], deg[n], btw[n]) for n in M.nodes()]
     df = pd.DataFrame(rows, columns=["node","layer","wdegree","betweenness"])

@@ -5,6 +5,12 @@
 #
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
+#
+# Requires: numpy, scipy, matplotlib, and `ppi_network` and `louvain_result`
+# from s6_2_complete_python_implementation.py. Run that listing first in the
+# same session; on its own this file raises NameError on `np`, because the
+# imports live there. The disease gene draw is seeded, so the counts are
+# stable between runs.
 
 def identify_disease_modules(G, disease_genes, communities_result, enrichment_method='fisher'):
     """
@@ -76,9 +82,17 @@ def identify_disease_modules(G, disease_genes, communities_result, enrichment_me
     
     return disease_modules
 
-# Example: Identify modules associated with cancer genes
-# Simulate cancer-associated genes (in practice, load from COSMIC, OncoKB, etc.)
-cancer_genes = set(np.random.choice(list(ppi_network.nodes()), size=50, replace=False))
+# Example: Identify modules associated with cancer genes.
+# Placeholder disease gene list (in practice, load from COSMIC, OncoKB, etc.).
+# The 50 genes are drawn uniformly from the network and so are, by
+# construction, spread across the communities at random. This is the null case
+# on purpose: the disease module hypothesis predicts clustering, and the point
+# of the test below is that it reports no clustering when there is none. Feed
+# it a real disease gene list and the same code will find real modules.
+# The draw is seeded, so the counts printed below do not change between runs.
+disease_rng = np.random.default_rng(7)
+cancer_genes = set(disease_rng.choice(sorted(ppi_network.nodes()),
+                                      size=50, replace=False))
 
 disease_modules = identify_disease_modules(ppi_network, cancer_genes, louvain_result)
 
@@ -92,14 +106,20 @@ print(f"Communities with >=1 disease gene (tested + FDR-corrected): "
 
 significant_modules = [m for m in disease_modules if m['p_adjusted'] < 0.05]
 print(f"Significant disease modules (FDR < 0.05): {len(significant_modules)}")
+if not significant_modules:
+    print("  None. That is the correct answer for a gene list scattered at "
+          "random across the communities, and it is what tells you the test "
+          "is capable of returning a negative.")
 
-print(f"\nTop 5 Disease-Enriched Modules:")
+print(f"\nTop 5 Modules by Overlap Significance:")
 for module in disease_modules[:5]:
+    verdict = "significant" if module['p_adjusted'] < 0.05 else "NOT significant"
     print(f"\nModule {module['community_id']}:")
     print(f"  Size: {module['community_size']} proteins")
     print(f"  Disease genes: {module['disease_genes_in_module']} ({100*module['disease_genes_in_module']/module['community_size']:.1f}%)")
-    print(f"  Fold enrichment: {module['fold_enrichment']:.2f}×")
-    print(f"  P-value (adjusted): {module['p_adjusted']:.2e}")
+    print(f"  Fold enrichment: {module['fold_enrichment']:.2f}x")
+    print(f"  P-value (raw): {module['p_value']:.2e}")
+    print(f"  P-value (adjusted): {module['p_adjusted']:.2e} -> {verdict}")
     print(f"  Odds ratio: {module['odds_ratio']:.2f}")
 
 def plot_disease_module_enrichment(disease_modules, significance_threshold=0.05):

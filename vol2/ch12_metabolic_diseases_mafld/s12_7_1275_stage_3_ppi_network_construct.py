@@ -5,6 +5,11 @@
 #
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
+#
+# Requires: networkx, pandas, and mafld_genes / compound_targets from
+# s12_7_1274_stage_2_target_prediction_and.py. Run stages 1 and 2 first in the
+# same session. No random number generator is used, and both centrality
+# measures below are exact, so the hub table is reproducible.
 
 import networkx as nx
 
@@ -20,9 +25,30 @@ ppi_edges = [
 ]
 G = nx.Graph()
 G.add_nodes_from(mafld_genes & compound_targets)
-G.add_edges_from([(a,b) for a,b in ppi_edges if a in G and b in G])
+kept_edges = [(a,b) for a,b in ppi_edges if a in G and b in G]
+G.add_edges_from(kept_edges)
+
+# Say which curated interactions this node filter throws away. Without it the
+# reader cannot tell a protein that has no interactions from one whose
+# interactions were all discarded with its partner.
+discarded = [(a,b) for a,b in ppi_edges if (a,b) not in kept_edges]
+if discarded:
+    missing_partners = sorted({g for e in discarded for g in e} - set(G.nodes()))
+    print(f"PPI edges discarded because a partner is not an intersection "
+          f"target: {len(discarded)} of {len(ppi_edges)}")
+    print(f"  proteins involved: {', '.join(missing_partners)}")
+    print("  TMEM173-TBK1 and TBK1-NFKB1 go this way, so STING appears in the "
+          "network while the")
+    print("  kinase it signals through does not. Read the STING module below "
+          "as TMEM173 only.")
+
 # keep giant component
-G = G.subgraph(max(nx.connected_components(G), key=len)).copy()
+components = sorted(nx.connected_components(G), key=len, reverse=True)
+if len(components) > 1:
+    orphans = sorted(n for c in components[1:] for n in c)
+    print(f"\nIntersection targets outside the giant component, dropped here: "
+          f"{', '.join(orphans)}")
+G = G.subgraph(components[0]).copy()
 
 def hub_analysis(G, top_n=8):
     deg = dict(G.degree())

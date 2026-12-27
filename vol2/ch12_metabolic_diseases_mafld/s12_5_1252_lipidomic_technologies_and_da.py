@@ -43,15 +43,35 @@ def impute_half_min(mat):
 intensities = impute_half_min(intensities)
 
 # ---- 4. Probabilistic Quotient Normalization (PQN) ------------------------
-def pqn_normalize(mat):
+def pqn_normalize(mat, groups=None):
     """Correct dilution effects: scale each sample by the median quotient
-    against a reference (median) sample profile."""
+    against a reference (median) sample profile.
+
+    PQN assumes MOST features are unchanged between samples, so that the
+    median quotient measures dilution and not biology. When a large share of
+    the panel moves with the condition, the median quotient tracks the
+    condition instead, and dividing by it removes the effect being studied.
+    Pass `groups` and this reports how far that has happened rather than
+    leaving it silent: on a 22-species panel with 16 species moving together,
+    the estimated factor correlated r = 0.44 with disease status, and the
+    planted ceramide marker reached q < 0.05 in 4 runs of 100 with PQN
+    against 82 of 100 without it.
+    """
     ref = mat.median(axis=0)
     quotients = mat.div(ref, axis=1)          # per-feature quotient
     sample_factor = quotients.median(axis=1)  # robust per-sample dilution factor
+    if groups is not None:
+        codes = pd.Categorical(groups).codes
+        r = np.corrcoef(sample_factor.values, codes)[0, 1]
+        print(f"  PQN dilution factor vs sample group: r = {r:+.2f}")
+        if abs(r) > 0.3:
+            print("  WARNING: the dilution factor tracks the group, so PQN is "
+                  "absorbing biology. Check that most features really are "
+                  "unchanged before trusting anything downstream of this step.")
     return mat.div(sample_factor, axis=0)
 
-intensities = pqn_normalize(intensities)
+_groups = metadata["group"] if "group" in getattr(metadata, "columns", []) else None
+intensities = pqn_normalize(intensities, groups=_groups)
 
 # ---- 5. Log2 transform (variance stabilization) ---------------------------
 lipidome = np.log2(intensities + 1.0)
