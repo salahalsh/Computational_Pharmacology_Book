@@ -99,29 +99,36 @@ def analyze_community_structure(G, communities_result):
     return community_stats
 
 # Example: Detect communities in PPI network
-def load_example_ppi_with_annotations():
+def load_example_ppi_with_annotations(seed=42):
     """
     Load example PPI network with protein annotations.
     In practice, load from STRING, BioGRID with GO/pathway annotations.
+
+    Every random draw here uses one seeded generator, so the network, the
+    communities and every statistic printed below are identical on every run.
     """
     # Create example network (scale-free)
-    G = nx.barabasi_albert_graph(n=300, m=3, seed=42)
-    
+    G = nx.barabasi_albert_graph(n=300, m=3, seed=seed)
+
     # Add protein names
     mapping = {i: f"PROTEIN_{i}" for i in G.nodes()}
     G = nx.relabel_nodes(G, mapping)
-    
-    # Simulate pathway annotations (in practice, load from GO/KEGG)
-    # Assign random pathways to create realistic structure
-    pathways = ['PI3K-AKT', 'MAPK', 'Apoptosis', 'Cell Cycle', 'Metabolism', 
+
+    # Placeholder pathway labels (in practice, load from GO/KEGG). These are
+    # assigned independently of the network topology, so they carry no
+    # community signal and must not be used as an enrichment annotation: the
+    # enrichment listings (6.2.5, 6.2.6) build their own annotation tables and
+    # state what signal, if any, those tables contain.
+    rng = np.random.default_rng(seed)
+    pathways = ['PI3K-AKT', 'MAPK', 'Apoptosis', 'Cell Cycle', 'Metabolism',
                 'Inflammation', 'DNA Repair', 'Autophagy']
-    
+
     for node in G.nodes():
         # Each protein belongs to 1-3 pathways
-        num_pathways = np.random.choice([1, 2, 3], p=[0.6, 0.3, 0.1])
-        node_pathways = list(np.random.choice(pathways, size=num_pathways, replace=False))
+        num_pathways = rng.choice([1, 2, 3], p=[0.6, 0.3, 0.1])
+        node_pathways = list(rng.choice(pathways, size=num_pathways, replace=False))
         G.nodes[node]['pathways'] = node_pathways
-    
+
     return G
 
 # Load network

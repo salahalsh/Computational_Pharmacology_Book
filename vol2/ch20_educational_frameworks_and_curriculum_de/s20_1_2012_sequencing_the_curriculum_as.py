@@ -12,6 +12,7 @@ prereq = nx.DiGraph()
 prereq.add_edges_from([
     ("graph theory", "centrality"), ("centrality", "hubs & bottlenecks"),
     ("molecular biology", "protein interaction networks"),
+    ("graph theory", "protein interaction networks"),
     ("protein interaction networks", "disease modules"),
     ("hubs & bottlenecks", "disease modules"),
     ("disease modules", "drug-target networks"), ("pharmacology", "drug-target networks"),

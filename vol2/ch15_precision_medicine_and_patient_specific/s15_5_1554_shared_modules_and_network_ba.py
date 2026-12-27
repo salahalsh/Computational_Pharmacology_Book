@@ -31,12 +31,24 @@ disease_genes = {d: set(core[d]) | set(specific[d]) for d in core}
 
 # Menche et al. network separation S_AB
 sp = dict(nx.all_pairs_shortest_path_length(G))
-def mean_min(A, B):
-    ds = [min([sp[a][b] for b in B if b in sp[a] and a != b], default=np.nan) for a in A]
+def mean_min(A, B, same_set=False):
+    """Mean over a in A of the shortest distance from a to any gene in B.
+
+    same_set=True is the within-set case d_AA, where a gene's distance to
+    itself is trivially 0 and must be skipped. Between two different disease
+    sets it must NOT be skipped: a gene shared by both diseases sits at
+    distance 0, and that zero is exactly the overlap the measure is for.
+    Skipping it in both cases drives every shared-module pair to S = 0.
+    """
+    ds = []
+    for a in A:
+        cand = [sp[a][b] for b in B if b in sp[a] and not (same_set and a == b)]
+        ds.append(min(cand) if cand else np.nan)
     return np.mean([d for d in ds if d == d])
-d_within = lambda A: mean_min(list(A), list(A))
+d_within = lambda A: mean_min(list(A), list(A), same_set=True)
 def separation(A, B):
     return (mean_min(A, B) + mean_min(B, A)) / 2 - (d_within(A) + d_within(B)) / 2
+# Expected: AD<->PD S=-0.62, RA<->SLE S=-1.00 (shared module), cross-family S=+4.25
 
 dis = list(disease_genes)
 S = {(a, b): separation(disease_genes[a], disease_genes[b]) for a in dis for b in dis if a < b}

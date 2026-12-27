@@ -41,3 +41,37 @@ df = pd.DataFrame(rows)
 print("Stratification of 30 patients by network-module biomarker:")
 print(df["recommended"].value_counts().to_string())
 print(f"\nassignment accuracy vs true subtype: {(df['dominant_module'] == df['true']).mean():.0%}")
+
+# --- The clustering step the section actually describes ---------------------
+# "Clustering patients on module activity yields molecular subtypes." The rule
+# above is not that: it reads back the label this script planted, so its accuracy
+# is 100 percent by construction and measures nothing. Cluster the module scores
+# without looking at `dominant`, then score the clusters against the truth.
+from sklearn.cluster import KMeans
+from sklearn.metrics import adjusted_rand_score
+
+S = pd.DataFrame([module_scores(E.loc[i]) for i in range(n)])
+labels = KMeans(n_clusters=len(modules), n_init=10, random_state=0).fit_predict(S)
+print(f"\nunsupervised k-means on module scores, ARI vs true subtype: "
+      f"{adjusted_rand_score(dominant, labels):.2f}")
+
+# --- Why that number is not as impressive as it looks -----------------------
+# The dominant module was boosted by 3.0 against unit noise, so the subtypes are
+# almost perfectly separated before anyone clusters anything. A method that could
+# not recover them here would be broken. The honest test is whether recovery
+# survives a weaker signal, so sweep the effect size. Real cohorts sit at the low
+# end of this range, not the high end.
+print("\neffect size sweep (how far the signal can fall before subtypes blur):")
+print(f"  {'boost':>6}  {'rule accuracy':>14}  {'k-means ARI':>12}")
+for boost in (3.0, 2.0, 1.0, 0.5, 0.25):
+    r2 = np.random.default_rng(7)                 # same draws as above
+    dom2 = r2.choice(list(modules), n)
+    E2 = pd.DataFrame(r2.normal(0, 1, (n, len(genes))), columns=genes)
+    for i in range(n):
+        for g in modules[dom2[i]]:
+            E2.loc[i, g] += boost
+    S2 = pd.DataFrame([{m: E2.loc[i][gs].mean() for m, gs in modules.items()}
+                       for i in range(n)])
+    acc = np.mean([S2.loc[i].idxmax() == dom2[i] for i in range(n)])
+    lab2 = KMeans(n_clusters=len(modules), n_init=10, random_state=0).fit_predict(S2)
+    print(f"  {boost:6.2f}  {acc:13.0%}  {adjusted_rand_score(dom2, lab2):12.2f}")

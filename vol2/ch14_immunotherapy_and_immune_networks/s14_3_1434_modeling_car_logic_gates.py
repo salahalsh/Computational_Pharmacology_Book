@@ -14,6 +14,12 @@ cells = {
     "Normal_A":  {"A": 1, "B": 0, "C": 0},   # shares antigen A with the tumor
     "Normal_B":  {"A": 0, "B": 1, "C": 0},
     "Healthy_C": {"A": 0, "B": 0, "C": 1},    # carries a protected self-antigen
+    "Normal_AB": {"A": 1, "B": 1, "C": 1},    # co-expresses BOTH targets and the
+                                              # protected antigen. This is the only
+                                              # cell on which the NOT arm changes a
+                                              # decision, so without it the AND-NOT
+                                              # column just repeats the AND column
+                                              # and the brake is never exercised.
 }
 
 def car_decision(profile, logic):
@@ -33,5 +39,9 @@ print(pd.DataFrame(table).to_string(index=False))
 print("\nSpecificity check:")
 for d in designs:
     kills_tumor = car_decision(cells["Tumor"], d)
-    harms_normal = any(car_decision(cells[c], d) for c in ["Normal_A", "Normal_B", "Healthy_C"])
+    # Derived from `cells`, not hard-coded: a hard-coded list silently omits any
+    # normal cell added later, and would report "harms normal tissue: False" for a
+    # design the table above shows killing one.
+    normals = [c for c in cells if c != "Tumor"]
+    harms_normal = any(car_decision(cells[c], d) for c in normals)
     print(f"  {d:26s} kills tumor: {kills_tumor} | harms normal tissue: {harms_normal}")
