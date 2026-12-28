@@ -36,6 +36,11 @@ def calculate_evalue(observed_rr, ci_lower=None, ci_upper=None):
     print("="*70)
     
     # E-value formula
+    # Initialised, because the reporting below refers to it whether or not a
+    # confidence limit was supplied. Without this, calculate_evalue(0.5,
+    # ci_upper=0.8) raised UnboundLocalError.
+    evalue_ci = None
+
     if observed_rr >= 1:
         evalue_point = observed_rr + np.sqrt(observed_rr * (observed_rr - 1))
     else:
@@ -46,36 +51,31 @@ def calculate_evalue(observed_rr, ci_lower=None, ci_upper=None):
     print(f"\n📊 Observed Association:")
     print(f"  Risk Ratio: {observed_rr:.3f}")
     
-    # E-value for CI
-    if ci_lower is not None:
-        if observed_rr >= 1:
-            # For positive associations
-            if ci_lower >= 1:
-                evalue_ci = ci_lower + np.sqrt(ci_lower * (ci_lower - 1))
-            else:
-                evalue_ci = 1.0  # CI crosses null
-        else:
-            # For a protective association the confidence limit nearest the null
-            # is the UPPER one, so ci_upper is what this branch needs. The
-            # earlier version inverted observed_rr here, which is the point
-            # estimate, so it silently returned the point E-value again.
-            if ci_upper is None:
-                evalue_ci = None
-                print("  (no upper confidence limit given; for a protective "
-                      "association that is the limit nearest the null, so no "
-                      "confidence-bound E-value is reported)")
-            elif ci_upper < 1:
+    # E-value for the confidence limit nearest the null. For a positive
+    # association that is the lower limit; for a protective one it is the
+    # upper. Each branch therefore has to be reachable on its own argument,
+    # which is why neither sits inside a guard on the other.
+    if observed_rr >= 1:
+        if ci_lower is not None:
+            evalue_ci = (ci_lower + np.sqrt(ci_lower * (ci_lower - 1))
+                         if ci_lower >= 1 else 1.0)   # 1.0 when the CI crosses the null
+            print(f"  95% CI Lower Bound: {ci_lower:.3f}")
+    else:
+        if ci_upper is not None:
+            if ci_upper < 1:
                 ci_inv = 1 / ci_upper
                 evalue_ci = ci_inv + np.sqrt(ci_inv * (ci_inv - 1))
             else:
-                evalue_ci = 1.0  # CI crosses the null
+                evalue_ci = 1.0
+            print(f"  95% CI Upper Bound: {ci_upper:.3f}")
+        elif ci_lower is not None:
+            print("  (for a protective association the limit nearest the null is "
+                  "the upper one; pass ci_upper for a confidence-bound E-value)")
 
-        print(f"  95% CI Lower Bound: {ci_lower:.3f}")
-    
     print(f"\n🎯 E-value Results:")
     print(f"  E-value (point): {evalue_point:.2f}")
     
-    if ci_lower is not None and evalue_ci is not None:
+    if evalue_ci is not None:
         print(f"  E-value (CI): {evalue_ci:.2f}")
     
     print(f"\n💡 Interpretation:")
@@ -101,7 +101,7 @@ def calculate_evalue(observed_rr, ci_lower=None, ci_upper=None):
     return {
         'observed_rr': observed_rr,
         'evalue_point': evalue_point,
-        'evalue_ci': evalue_ci if ci_lower is not None else None,
+        'evalue_ci': evalue_ci,
     }
 
 # Example: E-value calculation

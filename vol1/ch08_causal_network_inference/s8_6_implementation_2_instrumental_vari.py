@@ -66,7 +66,7 @@ def calculate_f_statistic(beta_exposure, se_exposure, n_samples):
         print(f"    Weak-instrument bias is small here but not zero, and instrument")
         print(f"    strength says nothing about independence or exclusion")
     elif f_stat > 5:
-        print(f"  • Moderate instruments (5 < F ≤ 10)")
+        print(f"  • Below the conventional F > 10 (5 < F ≤ 10)")
         print(f"    Appreciable weak-instrument bias; interpret cautiously")
     else:
         print(f"  ⚠️  Well below the convention (F ≤ 5)")
