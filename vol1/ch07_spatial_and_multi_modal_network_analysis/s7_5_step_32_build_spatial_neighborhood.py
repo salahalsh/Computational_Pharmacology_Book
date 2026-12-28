@@ -6,6 +6,10 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import squidpy as sq
+
+import matplotlib.pyplot as plt
+
 def build_spatial_graph(adata, n_neighbors=6, coord_type='grid'):
     """
     Build spatial neighborhood graph.

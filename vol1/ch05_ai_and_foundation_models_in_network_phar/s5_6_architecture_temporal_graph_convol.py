@@ -6,6 +6,11 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import torch.nn as nn
+import torch
+
+import numpy as np
+
 class TemporalGCN(nn.Module):
     """
     Temporal GCN for evolving biological networks.

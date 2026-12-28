@@ -19,6 +19,11 @@
 # returns concentrations that are positive by construction, so the mask is
 # gone and a non-positive value stops the listing instead.
 
+from scipy.stats import spearmanr
+
+import numpy as np
+import pandas as pd
+
 def bile_acid_fxr_module(metab_df, host_df):
     """Quantify microbial BA transformation and its FXR/CYP7A1 consequences.
 

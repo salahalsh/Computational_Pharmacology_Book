@@ -6,6 +6,10 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
 def calculate_combination_index(drug_a_ic50, drug_b_ic50, 
                                  combo_dose_a, combo_dose_b, 
                                  combo_effect):

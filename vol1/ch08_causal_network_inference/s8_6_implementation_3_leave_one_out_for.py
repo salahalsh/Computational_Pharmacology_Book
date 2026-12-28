@@ -6,6 +6,10 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
 def leave_one_out_sensitivity(beta_exposure, beta_outcome, se_exposure, se_outcome, snp_names=None):
     """
     Leave-one-out sensitivity analysis for MR.

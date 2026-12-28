@@ -6,6 +6,8 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import networkx as nx
+
 def create_reproducible_network(species='human', db_version='fixed'):
     """
     Create network with version tracking for reproducibility

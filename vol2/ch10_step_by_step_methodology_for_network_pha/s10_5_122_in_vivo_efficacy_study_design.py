@@ -6,6 +6,8 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import numpy as np
+
 def calculate_sample_size(effect_size, alpha=0.05, power=0.80):
     """
     Calculate required sample size for in vivo study

@@ -6,6 +6,8 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import pandas as pd
+
 def multi_target_docking_alzheimers():
     """
     Virtual screening against 5 AD-relevant targets

@@ -6,6 +6,10 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
 from statsmodels.stats.multitest import multipletests
 
 def correct_multiple_testing(p_values, method='fdr_bh', alpha=0.05):

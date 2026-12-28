@@ -6,6 +6,12 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+from scipy.stats import pearsonr
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
 def create_pseudobulk(adata_spatial, group_col=None):
     """
     Aggregate spatial spots to create pseudo-bulk expression profile.

@@ -6,6 +6,8 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import pandas as pd
+
 def infer_ccc_simple(adata, lr_database, cell_type_markers, min_expression=0.1):
     """
     Infer cell-cell communication (CCC) between spots.

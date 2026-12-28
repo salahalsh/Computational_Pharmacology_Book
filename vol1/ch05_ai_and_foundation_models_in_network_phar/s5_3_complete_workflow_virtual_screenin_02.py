@@ -7,6 +7,9 @@
 # package installs, and data inputs before running standalone.
 
 # Use DrugTargetGAT from earlier section
+import torch
+import torch.nn as nn
+
 model = DrugTargetGAT(drug_input_dim=11, target_input_dim=1280, hidden_dim=128, num_heads=4)
 optimizer = torch.optim.Adam(model.parameters(), lr=0.0001, weight_decay=1e-5)
 criterion = nn.MSELoss()

@@ -7,6 +7,8 @@
 # package installs, and data inputs before running standalone.
 
 # Simulated g:Profiler results
+import pandas as pd
+
 go_enrichment_results = pd.DataFrame([
     {
         'source': 'GO:BP',

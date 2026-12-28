@@ -6,6 +6,8 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import scanpy as sc
+
 def integrate_cross_platform(adata_visium, adata_merfish, shared_genes=None):
     """
     Integrate spatial data from different platforms (e.g., Visium + MERFISH).

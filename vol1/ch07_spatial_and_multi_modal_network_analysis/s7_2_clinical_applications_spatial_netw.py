@@ -6,6 +6,8 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import pandas as pd
+
 def identify_clinical_relevant_networks(comm_network, clinical_data, 
                                        outcome_col='survival_months'):
     """

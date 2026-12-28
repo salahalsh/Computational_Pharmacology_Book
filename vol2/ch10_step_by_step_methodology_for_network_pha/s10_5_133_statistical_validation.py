@@ -6,6 +6,9 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import numpy as np
+import matplotlib.pyplot as plt
+
 def evaluate_biomarker(true_labels, biomarker_values, threshold=None):
     """
     Evaluate biomarker performance as diagnostic/predictive tool

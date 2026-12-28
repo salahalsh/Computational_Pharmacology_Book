@@ -6,6 +6,11 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+from sklearn.preprocessing import StandardScaler
+
+import numpy as np
+import matplotlib.pyplot as plt
+
 from sklearn.model_selection import learning_curve
 
 def plot_learning_curve(X, y, model, title='Learning Curve'):

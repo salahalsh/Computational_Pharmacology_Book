@@ -7,6 +7,9 @@
 # package installs, and data inputs before running standalone.
 
 # Predict structures for all proteins in a network
+from pathlib import Path
+import json
+
 import pandas as pd
 
 # Load protein network (e.g., from STRING database)

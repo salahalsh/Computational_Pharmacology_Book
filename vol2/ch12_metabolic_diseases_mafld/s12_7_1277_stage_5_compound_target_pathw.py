@@ -6,6 +6,9 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import pandas as pd
+import networkx as nx
+
 CTP = nx.Graph()
 # compound -> target edges (restricted to intersection targets)
 for _, r in ct.iterrows():

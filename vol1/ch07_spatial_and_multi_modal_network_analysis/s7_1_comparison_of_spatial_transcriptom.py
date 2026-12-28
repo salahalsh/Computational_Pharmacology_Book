@@ -6,6 +6,8 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import pandas as pd
+
 def compare_spatial_platforms():
     """
     Generate comparison table of spatial transcriptomics platforms.

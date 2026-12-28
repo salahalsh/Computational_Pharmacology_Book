@@ -6,6 +6,8 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import torch
+
 def protein_to_sequence_encoding(sequence, max_length=1200):
     """
     Encode protein sequence as integer sequence.

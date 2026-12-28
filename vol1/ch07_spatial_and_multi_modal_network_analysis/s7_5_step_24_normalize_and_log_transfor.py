@@ -6,6 +6,10 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import scanpy as sc
+
+import numpy as np
+
 def normalize_data(adata, target_sum=1e4):
     """
     Normalize and log-transform the data.

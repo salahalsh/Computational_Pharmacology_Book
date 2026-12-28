@@ -6,6 +6,9 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import numpy as np
+import matplotlib.pyplot as plt
+
 def differential_connectivity_analysis(G_disease, G_healthy):
     """
     Analyze changes in node connectivity between networks.

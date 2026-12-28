@@ -6,6 +6,8 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import numpy as np
+
 def build_patient_network(patient_genomics, patient_transcriptomics, patient_proteomics, pipeline):
     """
     Build patient-specific multi-omics network.

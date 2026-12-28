@@ -18,6 +18,9 @@
 # Figure 12.2B: the figure's bars and its caption are the numbers this file
 # prints.
 
+import numpy as np
+import pandas as pd
+
 try:
     G, pd, np
 except NameError:                       # standalone run

@@ -7,6 +7,10 @@
 # package installs, and data inputs before running standalone.
 
 # Visualize attention weights to understand binding
+from rdkit import Chem
+
+import torch
+
 def explain_binding_prediction(model, drug_graph, target_emb):
     """Extract attention weights from GAT to explain prediction"""
     model.eval()

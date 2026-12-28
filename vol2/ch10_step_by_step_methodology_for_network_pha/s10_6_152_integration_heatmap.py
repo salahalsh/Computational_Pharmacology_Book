@@ -6,6 +6,9 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import pandas as pd
+import matplotlib.pyplot as plt
+
 def create_integration_heatmap(data_dict, targets=None):
     """
     Create heatmap integrating multiple data types

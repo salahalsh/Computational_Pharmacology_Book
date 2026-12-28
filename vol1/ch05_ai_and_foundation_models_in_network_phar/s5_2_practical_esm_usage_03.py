@@ -6,6 +6,8 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import numpy as np
+
 def predict_variant_effect(wt_sequence, mutation_position, mutant_aa):
     """Predict effect of single point mutation"""
     # Wild-type embedding

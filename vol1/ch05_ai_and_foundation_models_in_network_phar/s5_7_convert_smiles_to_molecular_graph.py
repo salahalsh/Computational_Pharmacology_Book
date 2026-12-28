@@ -6,6 +6,11 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+from rdkit import Chem
+from torch_geometric.data import Data
+
+import torch
+
 def smiles_to_graph(smiles):
     """
     Convert SMILES to PyTorch Geometric graph.

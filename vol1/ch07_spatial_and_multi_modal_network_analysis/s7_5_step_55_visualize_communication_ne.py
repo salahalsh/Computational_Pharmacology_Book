@@ -6,6 +6,12 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import squidpy as sq
+
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
 def visualize_ccc_network(domain_ccc, adata, ccc_results):
     """
     Visualize cell-cell communication network.

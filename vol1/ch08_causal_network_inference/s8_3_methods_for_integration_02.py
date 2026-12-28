@@ -6,6 +6,8 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+from scipy import stats
+
 def learn_causal_network_with_interventions(expression_data, perturbations, 
                                            observational_edges):
     """

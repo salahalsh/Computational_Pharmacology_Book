@@ -6,6 +6,12 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+from torch_geometric.nn import GCNConv
+
+import torch.nn as nn
+import torch
+import torch.nn.functional as F
+
 class DecagonModel(nn.Module):
     """
     Graph: Nodes = drugs + proteins, Edges = drug-drug (labeled by side effect), drug-protein (binding)

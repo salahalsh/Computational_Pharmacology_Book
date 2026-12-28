@@ -6,6 +6,8 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import pandas as pd
+
 def create_enrichment_summary(go_results, kegg_results, reactome_results, fdr_threshold=0.05):
     """
     Integrate enrichment results from multiple sources

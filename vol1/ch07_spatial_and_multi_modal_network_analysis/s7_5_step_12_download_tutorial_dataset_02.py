@@ -9,6 +9,8 @@
 # Download sample Visium data from 10x Genomics
 # We'll use the Breast Cancer dataset (public data)
 
+import scanpy as sc
+
 import os
 from urllib.request import urlretrieve
 

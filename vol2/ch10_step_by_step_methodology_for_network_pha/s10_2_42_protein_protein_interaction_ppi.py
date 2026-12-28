@@ -9,6 +9,8 @@
 """
 Getting PPI data from STRING database
 """
+import pandas as pd
+
 
 # Method 1: Web interface
 steps_web = [

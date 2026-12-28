@@ -6,6 +6,8 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import numpy as np
+
 from statsmodels.stats.power import ttest_power
 import matplotlib.pyplot as plt
 

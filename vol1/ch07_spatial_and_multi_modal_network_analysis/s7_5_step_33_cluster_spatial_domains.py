@@ -6,6 +6,8 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import scanpy as sc
+
 def cluster_spatial_domains(adata, resolution=0.5):
     """
     Identify spatial domains using clustering.

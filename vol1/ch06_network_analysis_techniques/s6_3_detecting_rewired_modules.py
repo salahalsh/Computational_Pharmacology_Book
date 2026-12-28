@@ -6,6 +6,9 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import matplotlib.pyplot as plt
+import networkx as nx
+
 def module_preservation_analysis(G_disease, G_healthy, healthy_communities):
     """
     Analyze how well modules from healthy network are preserved in disease.

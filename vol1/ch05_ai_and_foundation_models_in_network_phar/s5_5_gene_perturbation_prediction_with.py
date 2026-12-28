@@ -6,6 +6,8 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import pandas as pd
+
 def predict_perturbation_effect(model, adata, gene_to_perturb, perturbation_type="knockout"):
     """
     Predict cell state after gene perturbation using scGPT.

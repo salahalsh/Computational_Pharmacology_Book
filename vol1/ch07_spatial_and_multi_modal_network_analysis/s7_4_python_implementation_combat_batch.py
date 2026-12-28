@@ -6,6 +6,11 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import scanpy as sc
+
+import numpy as np
+import matplotlib.pyplot as plt
+
 def correct_batch_combat(adata, batch_key='batch', covariates=None):
     """
     Correct batch effects using ComBat (Empirical Bayes).

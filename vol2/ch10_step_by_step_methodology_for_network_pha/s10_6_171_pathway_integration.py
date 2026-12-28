@@ -6,6 +6,9 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import numpy as np
+import matplotlib.pyplot as plt
+
 def construct_moa_pathway(hub_genes, pathway_enrichment, experimental_validation):
     """
     Construct MOA pathway from hub genes and enriched pathways

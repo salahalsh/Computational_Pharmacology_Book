@@ -6,6 +6,8 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import numpy as np
+
 def bayesian_colocalization(beta_protein, beta_disease, se_protein, se_disease, 
                             p1=1e-4, p2=1e-4, p12=1e-5):
     """

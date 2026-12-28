@@ -6,6 +6,10 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import torch.nn as nn
+import torch.nn.functional as F
+import torch
+
 class ProteinEncoder(nn.Module):
     """
     CNN for protein sequence encoding.

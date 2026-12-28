@@ -6,6 +6,8 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import pandas as pd
+
 import torch
 from transformers import AutoTokenizer, EsmModel
 import numpy as np

@@ -7,6 +7,10 @@
 # package installs, and data inputs before running standalone.
 
 # Save complete model for deployment
+from torch_geometric.data import Batch
+
+import torch
+
 def save_model_for_deployment(model, save_path):
     """Save model with all necessary components"""
     checkpoint = {

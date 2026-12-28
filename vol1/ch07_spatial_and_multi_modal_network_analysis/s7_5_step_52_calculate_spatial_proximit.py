@@ -6,6 +6,8 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import numpy as np
+
 def calculate_proximity_weights(adata, distance_threshold=100):
     """
     Calculate proximity weights between spots.

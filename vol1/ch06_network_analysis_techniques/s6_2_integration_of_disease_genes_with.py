@@ -12,6 +12,9 @@
 # imports live there. The disease gene draw is seeded, so the counts are
 # stable between runs.
 
+import numpy as np
+import matplotlib.pyplot as plt
+
 def identify_disease_modules(G, disease_genes, communities_result, enrichment_method='fisher'):
     """
     Identify network communities enriched for disease genes.

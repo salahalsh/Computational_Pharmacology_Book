@@ -6,6 +6,9 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import pandas as pd
+import matplotlib.pyplot as plt
+
 def analyze_regional_networks(adata, comm_network, domain_col='spatial_domain'):
     """
     Analyze network properties separately for each spatial domain.

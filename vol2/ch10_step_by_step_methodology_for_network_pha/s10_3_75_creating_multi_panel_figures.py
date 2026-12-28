@@ -6,6 +6,9 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import numpy as np
+import pandas as pd
+
 import matplotlib.pyplot as plt
 
 def plot_enrichment_bar(enrichment_df, top_n=10, fdr_threshold=0.05):

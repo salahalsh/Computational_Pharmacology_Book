@@ -6,6 +6,9 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import torch.nn as nn
+import torch.nn.functional as F
+
 from torch_geometric.nn import HeteroConv, GCNConv
 
 class HeteroDrugTargetGNN(nn.Module):

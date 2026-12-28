@@ -6,6 +6,9 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import matplotlib.pyplot as plt
+import networkx as nx
+
 def visualize_network_differences(G_disease, G_healthy, edge_diff_results, layout_seed=42):
     """
     Visualize network differences with color-coded edges.

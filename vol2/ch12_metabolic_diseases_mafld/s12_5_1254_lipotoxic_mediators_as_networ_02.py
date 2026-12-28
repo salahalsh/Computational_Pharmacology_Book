@@ -6,6 +6,8 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import numpy as np
+
 import matplotlib.pyplot as plt
 
 def volcano_by_class(dl, annotation, q_cut=0.05, fc_cut=0.585):  # fc_cut ~ 1.5x

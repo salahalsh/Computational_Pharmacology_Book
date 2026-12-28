@@ -6,6 +6,11 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import squidpy as sq
+
+import numpy as np
+import matplotlib.pyplot as plt
+
 def visualize_cell_types(adata, cell_type_markers):
     """
     Visualize cell type distributions spatially.

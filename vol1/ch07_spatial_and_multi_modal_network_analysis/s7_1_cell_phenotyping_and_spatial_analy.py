@@ -6,6 +6,8 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import matplotlib.pyplot as plt
+
 def cluster_cell_phenotypes(sc_data, protein_columns, n_clusters=10):
     """
     Cluster cells into phenotypes based on protein expression.

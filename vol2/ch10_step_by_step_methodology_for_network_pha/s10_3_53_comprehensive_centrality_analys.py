@@ -6,6 +6,9 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import pandas as pd
+import networkx as nx
+
 def comprehensive_centrality_analysis(G, top_n=20):
     """
     Calculate all centrality measures and identify consensus hubs

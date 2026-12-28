@@ -6,6 +6,11 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+from rdkit import Chem
+from torch_geometric.data import Data
+
+import torch
+
 def mol_to_graph_with_edge_features(smiles):
     """Convert SMILES to graph with edge features (bond types)"""
     mol = Chem.MolFromSmiles(smiles)

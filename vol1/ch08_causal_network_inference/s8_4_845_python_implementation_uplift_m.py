@@ -6,6 +6,13 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+from sklearn.ensemble import GradientBoostingRegressor
+from sklearn.metrics import mean_squared_error
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
 from sklearn.model_selection import StratifiedKFold
 
 class UpliftModel:

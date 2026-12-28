@@ -11,6 +11,8 @@
 # s12_6_1263_measuring_the_microbiome_data.py. Run that listing first in the
 # same session. No random number generator is used here.
 
+import numpy as np
+
 import networkx as nx
 from scipy.stats import spearmanr
 from statsmodels.stats.multitest import multipletests

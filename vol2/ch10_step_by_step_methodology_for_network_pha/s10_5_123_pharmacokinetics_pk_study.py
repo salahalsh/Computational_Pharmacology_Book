@@ -6,6 +6,9 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import numpy as np
+import matplotlib.pyplot as plt
+
 def analyze_pk_data(time, concentration):
     """
     Calculate basic PK parameters from concentration-time data

@@ -15,6 +15,8 @@
 # conventional one cannot return a negative result on this input, and the
 # block after it shows why.
 
+import pandas as pd
+
 from scipy.stats import hypergeom
 from statsmodels.stats.multitest import multipletests
 

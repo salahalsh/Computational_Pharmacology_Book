@@ -6,6 +6,9 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import matplotlib.pyplot as plt
+import networkx as nx
+
 def demonstrate_color_palettes(G, pos=None):
     """
     Show colorblind-friendly color schemes.

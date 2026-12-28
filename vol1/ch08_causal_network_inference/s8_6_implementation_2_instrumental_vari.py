@@ -6,6 +6,8 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import numpy as np
+
 def calculate_f_statistic(beta_exposure, se_exposure, n_samples):
     """
     Calculate F-statistic for instrumental variable strength.

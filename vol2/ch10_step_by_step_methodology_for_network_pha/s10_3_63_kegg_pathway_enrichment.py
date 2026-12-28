@@ -6,6 +6,8 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import pandas as pd
+
 kegg_results = pd.DataFrame([
     {
         'pathway': 'Insulin signaling pathway',

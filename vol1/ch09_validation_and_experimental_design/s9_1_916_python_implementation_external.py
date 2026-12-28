@@ -6,6 +6,12 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+from sklearn.ensemble import RandomForestClassifier
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
 from sklearn.metrics import (
     roc_curve, roc_auc_score, precision_recall_curve, 
     average_precision_score, calibration_curve

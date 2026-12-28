@@ -6,6 +6,9 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import numpy as np
+import pandas as pd
+
 def infer_diffusion_communication(adata, lr_pairs, cell_type_col='cell_type',
                                  diffusion_length=50, min_expression=0.1):
     """

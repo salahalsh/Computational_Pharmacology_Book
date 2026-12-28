@@ -6,6 +6,8 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import scanpy as sc
+
 def filter_spots(adata, min_counts=500, min_genes=200, max_mt=20):
     """
     Filter out low-quality spots.
