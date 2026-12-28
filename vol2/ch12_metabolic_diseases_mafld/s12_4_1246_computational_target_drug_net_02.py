@@ -6,6 +6,8 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import pandas as pd
+
 def complementarity(coverage, drug_a, drug_b):
     """Combined module coverage under a saturating (independent-action) union."""
     a, b = coverage.loc[drug_a], coverage.loc[drug_b]

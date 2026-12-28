@@ -6,6 +6,15 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+from statsmodels.stats.multitest import multipletests
+
+from scipy import stats
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
 def analyze_perturbseq(expression_matrix, perturbations, gene_names, 
                        control_name='Non-targeting'):
     """

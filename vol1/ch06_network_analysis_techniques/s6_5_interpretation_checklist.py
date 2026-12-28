@@ -6,6 +6,8 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import networkx as nx
+
 def biological_interpretation_report(G):
     """
     Generate biological interpretation from network metrics.

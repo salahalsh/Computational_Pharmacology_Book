@@ -6,6 +6,8 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import scanpy as sc
+
 def analyze_treatment_effects_spatial(adata_control, adata_treated):
     """
     Compare control vs. treatment spatial transcriptomics

@@ -6,6 +6,12 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import roc_auc_score
+from sklearn.ensemble import RandomForestClassifier
+
+import numpy as np
+
 from sklearn.model_selection import StratifiedKFold
 import warnings
 warnings.filterwarnings('ignore')

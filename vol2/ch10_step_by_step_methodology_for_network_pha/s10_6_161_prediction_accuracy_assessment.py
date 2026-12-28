@@ -6,6 +6,8 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import pandas as pd
+
 def evaluate_prediction_accuracy(initial_hypotheses, experimental_results):
     """
     Evaluate accuracy of initial network-based hypotheses

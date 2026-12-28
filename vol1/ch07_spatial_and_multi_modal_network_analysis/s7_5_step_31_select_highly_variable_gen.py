@@ -6,6 +6,8 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import scanpy as sc
+
 def find_variable_genes(adata, n_top_genes=2000):
     """
     Identify highly variable genes (HVGs).

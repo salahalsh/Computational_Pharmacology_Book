@@ -7,6 +7,10 @@
 # package installs, and data inputs before running standalone.
 
 # Visualize tissue in spatial context
+import squidpy as sq
+
+import matplotlib.pyplot as plt
+
 fig, axes = plt.subplots(1, 2, figsize=(12, 5))
 
 # Left: Spots on tissue image

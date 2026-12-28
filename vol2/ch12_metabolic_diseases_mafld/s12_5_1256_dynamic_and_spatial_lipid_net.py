@@ -15,6 +15,9 @@
 # column was blank in every run and the printed table gave no reason. Missing
 # inputs are now named.
 
+import numpy as np
+import pandas as pd
+
 def desaturation_flux_indices(intensities_linear):
     """Compute enzyme-activity surrogate indices from linear-scale intensities.
     Expects columns to include the named species (sum or specific).

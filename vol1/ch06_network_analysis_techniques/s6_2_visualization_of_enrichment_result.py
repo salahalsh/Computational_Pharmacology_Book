@@ -6,6 +6,9 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import numpy as np
+import matplotlib.pyplot as plt
+
 def plot_enrichment_results(go_results, kegg_results, top_n=10):
     """
     Visualize GO and KEGG enrichment as bar plots.

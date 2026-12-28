@@ -6,6 +6,11 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import torch
+import torch.nn as nn
+
+import numpy as np
+
 import torch.optim as optim
 from torch.optim.lr_scheduler import ReduceLROnPlateau
 from scipy.stats import pearsonr

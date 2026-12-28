@@ -6,6 +6,13 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+from statsmodels.tsa.stattools import grangercausalitytests
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
 def infer_granger_causality_network(gene_expression, gene_names, max_lag=3, alpha=0.05):
     """
     Infer gene regulatory network using pairwise Granger causality tests.

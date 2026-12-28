@@ -6,6 +6,11 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+from torch_geometric.nn import GCNConv
+
+import torch.nn as nn
+import torch.nn.functional as F
+
 from torch_geometric.nn import JumpingKnowledge, global_mean_pool
 
 class GCNWithJK(nn.Module):

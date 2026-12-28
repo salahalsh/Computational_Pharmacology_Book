@@ -6,6 +6,9 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import numpy as np
+import pandas as pd
+
 def correct_multiple_testing(p_values, method='fdr_bh', alpha=0.05):
     """
     Apply multiple testing correction to p-values

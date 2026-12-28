@@ -6,6 +6,9 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import numpy as np
+import networkx as nx
+
 def mcode_algorithm(G, vwp=0.2, haircut=True, fluff=False, min_score=2.0):
     """
     MCODE algorithm for molecular complex detection.

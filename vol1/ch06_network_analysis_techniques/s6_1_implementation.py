@@ -6,6 +6,9 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import matplotlib.pyplot as plt
+import networkx as nx
+
 def analyze_path_metrics(G):
     """
     Compute path-based topological metrics.

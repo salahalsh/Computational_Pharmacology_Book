@@ -6,6 +6,8 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import networkx as nx
+
 def clean_network(G, min_confidence=0.7, min_degree=2, remove_isolates=True):
     """
     Clean network by removing low-quality elements

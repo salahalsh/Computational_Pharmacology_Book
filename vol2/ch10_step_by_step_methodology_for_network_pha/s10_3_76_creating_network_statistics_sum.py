@@ -6,6 +6,10 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import numpy as np
+import pandas as pd
+import networkx as nx
+
 def create_network_statistics_table(G, centrality_df, module_stats):
     """
     Create summary table of network statistics for publication

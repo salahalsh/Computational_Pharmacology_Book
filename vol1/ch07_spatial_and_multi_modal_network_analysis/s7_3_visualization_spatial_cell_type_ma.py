@@ -6,6 +6,12 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import scanpy as sc
+from scipy.stats import pearsonr
+
+import numpy as np
+import matplotlib.pyplot as plt
+
 def visualize_cell_type_proportions(adata_spatial, proportions, figsize=(18, 12)):
     """
     Visualize deconvolved cell type proportions spatially.

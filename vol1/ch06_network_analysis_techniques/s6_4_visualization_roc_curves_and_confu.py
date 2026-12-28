@@ -6,6 +6,9 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import matplotlib.pyplot as plt
+import seaborn as sns
+
 from sklearn.metrics import roc_curve, auc
 
 def plot_roc_curves(results):

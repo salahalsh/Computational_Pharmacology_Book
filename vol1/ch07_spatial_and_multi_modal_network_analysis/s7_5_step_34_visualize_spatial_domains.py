@@ -6,6 +6,11 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import squidpy as sq
+import scanpy as sc
+
+import matplotlib.pyplot as plt
+
 def visualize_spatial_domains(adata):
     """
     Visualize identified spatial domains.

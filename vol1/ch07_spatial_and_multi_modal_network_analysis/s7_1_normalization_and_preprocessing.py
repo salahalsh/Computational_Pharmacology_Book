@@ -6,6 +6,11 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import scanpy as sc
+import squidpy as sq
+
+import numpy as np
+
 def preprocess_visium(adata, n_top_genes=3000, inplace=True):
     """
     Normalize and preprocess Visium data.

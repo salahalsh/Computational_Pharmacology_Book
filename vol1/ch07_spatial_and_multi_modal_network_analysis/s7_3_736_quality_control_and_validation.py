@@ -6,6 +6,10 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+from sklearn.metrics import mean_squared_error
+
+import numpy as np
+
 def qc_deconvolution(adata_spatial, proportions, reference_profiles):
     """
     Quality control checks for deconvolution results.

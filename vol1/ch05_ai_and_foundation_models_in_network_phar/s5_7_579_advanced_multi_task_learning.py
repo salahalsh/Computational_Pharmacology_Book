@@ -6,6 +6,10 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import torch.nn as nn
+import torch
+import torch.nn.functional as F
+
 class MultiTaskDrugProteinModel(nn.Module):
     """
     Multi-task model: predict affinity, toxicity, and drug properties.

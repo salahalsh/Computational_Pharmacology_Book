@@ -6,6 +6,12 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import squidpy as sq
+import scanpy as sc
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
 def identify_spatial_domains(adata, n_domains=5, method='leiden', resolution=0.5):
     """
     Identify spatial domains (tissue regions with distinct molecular profiles).

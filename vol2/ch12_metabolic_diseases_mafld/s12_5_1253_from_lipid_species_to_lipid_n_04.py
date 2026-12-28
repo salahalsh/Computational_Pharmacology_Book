@@ -21,17 +21,19 @@
 #
 # 2. Reporting the SMALLER of the two tails is not a p-value. Picking the
 #    smaller of two dependent tests is itself a selection, so under the null
-#    the quantity is not uniform on [0, 1]: simulated over 200,000 null draws
-#    (N=120, m=40, K=24) it rejects at 8.9% against a nominal 5%, and its mean
-#    is 0.325 where a valid p-value averages 0.5. That nearly doubles the
+#    the quantity is not uniform on [0, 1]. Summed exactly over the support at
+#    N=120, m=40, K=24 it rejects at 8.8% against a nominal 5%, and its mean is
+#    0.326. The comparison is with 0.568, the mean of either valid test at these
+#    settings, not with 0.5: a p-value on a discrete statistic averages above a
+#    half, so 0.5 would be the wrong yardstick. That nearly doubles the
 #    false-positive rate before any FDR correction is applied, so correcting
 #    it afterwards does not rescue it.
 #
 #    The fix is Fisher's own two-sided definition: sum the probability of
 #    every outcome no more likely than the one observed. It is exact for the
-#    hypergeometric, needs no doubling rule, and simulated at the same
-#    settings it rejects at 2.8%, conservative as any exact test on a discrete
-#    statistic must be.
+#    hypergeometric, needs no doubling rule, and at the same settings it
+#    rejects at 2.8%, conservative as any exact test on a discrete statistic
+#    must be.
 #
 # 3. SFA, MUFA and PUFA PARTITION the background, so the three tests are not
 #    independent: depleting one forces the others up. Three tests carry two

@@ -6,6 +6,12 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+from torch_geometric.data import Batch
+
+import torch
+
+import pandas as pd
+
 def virtual_screening(model, compound_smiles_list, target_protein_seq, device, top_k=100):
     """
     Virtual screening: rank compounds by predicted affinity to target.

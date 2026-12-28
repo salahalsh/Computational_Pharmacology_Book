@@ -6,6 +6,9 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import matplotlib.pyplot as plt
+import networkx as nx
+
 def visualize_spring_layout_iterations(G, iterations=[0, 10, 50, 200]):
     """
     Show how spring layout evolves over iterations.

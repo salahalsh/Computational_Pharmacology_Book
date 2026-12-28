@@ -6,6 +6,8 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import torch.nn as nn
+
 from torch_geometric.nn import GlobalAttention
 
 class AttentionPooling(nn.Module):

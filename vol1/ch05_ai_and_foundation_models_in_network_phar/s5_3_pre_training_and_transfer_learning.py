@@ -6,6 +6,10 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import torch.nn as nn
+import torch.nn.functional as F
+import torch
+
 class MoleculeContrastiveGNN(nn.Module):
     """Pre-train GNN with contrastive learning on molecular graphs"""
     def __init__(self, input_dim, hidden_dim):

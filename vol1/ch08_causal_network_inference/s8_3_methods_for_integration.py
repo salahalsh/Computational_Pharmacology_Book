@@ -6,6 +6,8 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import pandas as pd
+
 def refine_network_with_perturbations(predicted_edges, perturbation_results, 
                                      fdr_threshold=0.05):
     """

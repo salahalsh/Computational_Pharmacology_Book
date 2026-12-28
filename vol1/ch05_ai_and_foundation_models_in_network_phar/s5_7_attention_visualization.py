@@ -6,6 +6,12 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+from torch_geometric.data import Batch
+
+import torch
+
+import numpy as np
+
 import matplotlib.pyplot as plt
 from rdkit import Chem
 from rdkit.Chem import Draw

@@ -6,6 +6,8 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import pandas as pd
+
 def detect_network_modules(G, method='louvain', resolution=1.0):
     """
     Detect community structure (modules) in network

@@ -6,6 +6,10 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import numpy as np
+import matplotlib.pyplot as plt
+import networkx as nx
+
 def permutation_test_network_difference(G_disease, G_healthy, n_permutations=1000, stat='num_differential_edges'):
     """
     Degree-preserving permutation test for network-difference significance.

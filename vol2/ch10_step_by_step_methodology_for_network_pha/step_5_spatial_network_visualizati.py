@@ -6,6 +6,10 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import squidpy as sq
+
+import networkx as nx
+
 def visualize_spatial_network(adata, G, cell_type='Hepatocytes'):
     """
     Visualize network on spatial tissue context

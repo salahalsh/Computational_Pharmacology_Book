@@ -6,6 +6,8 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import networkx as nx
+
 import plotly.graph_objects as go
 
 def create_interactive_network(G):

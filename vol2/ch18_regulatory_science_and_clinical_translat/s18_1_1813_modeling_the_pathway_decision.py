@@ -19,8 +19,15 @@ def classify(p):
                 "analytical + clinical validation; often PMA, co-labeled with the drug")
     if p["is_software"] and p["drives_clinical_decision"]:
         return ("Software as a Medical Device (SaMD)",
-                "risk-based clearance/approval; GMLP; predetermined change control plan")
-    return ("Device / diagnostic (510(k) or PMA)", "analytical + clinical performance")
+                "risk-based clearance/approval; GMLP; optional predetermined "
+                "change control plan")   # optional: without one, a significant
+                                         # model change generally needs a new
+                                         # marketing submission
+    # De Novo is the route for a novel low-to-moderate-risk device with no
+    # predicate, and it belongs beside the other two: Table 18.1 lists all
+    # three, and this line named only 510(k) and PMA.
+    return ("Device / diagnostic (510(k), De Novo, or PMA)",
+            "analytical + clinical performance")
 
 products = [
     {"name": "Multi-target small-molecule inhibitor (network-designed)", "is_therapeutic": True,

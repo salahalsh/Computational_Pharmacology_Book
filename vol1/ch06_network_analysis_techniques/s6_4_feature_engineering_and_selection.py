@@ -6,6 +6,8 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import pandas as pd
+
 def compute_differential_features(df_disease, df_healthy, feature_cols):
     """
     Compute differential features (disease - healthy) for each node.

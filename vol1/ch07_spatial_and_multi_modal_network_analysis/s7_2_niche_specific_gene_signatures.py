@@ -6,6 +6,10 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import scanpy as sc
+
+import matplotlib.pyplot as plt
+
 def identify_niche_signatures(adata, domain_col='spatial_domain', n_top_genes=50):
     """
     Identify gene signatures specific to each spatial domain/niche.

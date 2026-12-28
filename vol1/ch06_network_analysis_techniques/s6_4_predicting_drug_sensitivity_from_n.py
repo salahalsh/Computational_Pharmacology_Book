@@ -6,6 +6,8 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import numpy as np
+
 def simulate_drug_response_data(G, n_patients=100):
     """
     Simulate drug response data based on network features.

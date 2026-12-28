@@ -6,6 +6,10 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+from datetime import datetime
+
+import networkx as nx
+
 def document_network_construction(G, output_file='network_construction_log.txt'):
     """
     Create detailed construction log

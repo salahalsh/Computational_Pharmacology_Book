@@ -7,6 +7,8 @@
 # package installs, and data inputs before running standalone.
 
 # Define protein sequences (separated by ':')
+import json
+
 complex_sequence = "MKFLVNVA...:MATETVKI..."  # Protein A : Protein B
 query_name = "ProteinComplex"
 

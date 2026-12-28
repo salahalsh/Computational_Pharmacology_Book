@@ -6,6 +6,10 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
 def leave_one_out_sensitivity(beta_exposure, beta_outcome, se_exposure, se_outcome, snp_names=None):
     """
     Leave-one-out sensitivity analysis for MR.
@@ -80,7 +84,12 @@ def leave_one_out_sensitivity(beta_exposure, beta_outcome, se_exposure, se_outco
     
     # Identify influential SNPs
     max_change = loo_df['Pct_Change'].abs().max()
-    influential = loo_df[loo_df['Pct_Change'].abs() > 10]  # >10% change
+    # 10% is an arbitrary mark, not a test. Applied to eight valid instruments
+    # simulated as in the example below it flags at least one SNP in roughly one
+    # run in five, so a flag is a prompt to look at that variant, not grounds to
+    # drop it. Formal alternatives are Cochran's Q and MR-PRESSO's outlier test.
+    INFLUENTIAL_PCT = 10.0
+    influential = loo_df[loo_df['Pct_Change'].abs() > INFLUENTIAL_PCT]
     
     print(f"\n🎯 Sensitivity Results:")
     print(f"  Maximum change: {max_change:.1f}%")
@@ -90,7 +99,10 @@ def leave_one_out_sensitivity(beta_exposure, beta_outcome, se_exposure, se_outco
         print(f"\n  ⚠️  Influential SNPs detected:")
         for _, row in influential.iterrows():
             print(f"    {row['Excluded_SNP']}: {row['Pct_Change']:+.1f}% change")
-        print(f"\n  → Consider removing these SNPs (potential pleiotropy)")
+        print(f"\n  → Investigate these SNPs before trusting the estimate.")
+        print(f"    A flag is not grounds for removal on its own: in the worked")
+        print(f"    example below, one of the two flagged variants is the planted")
+        print(f"    pleiotropic outlier and the other is a valid instrument.")
     else:
         print(f"\n  ✓ No influential SNPs detected")
         print(f"  → Results robust to individual SNPs")
@@ -100,9 +112,17 @@ def leave_one_out_sensitivity(beta_exposure, beta_outcome, se_exposure, se_outco
     return loo_df, beta_ivw_all
 
 # Example: Leave-one-out sensitivity
+
+# Seeded so the worked example is reproducible. Without this the simulated
+# SNP effects are redrawn on every run and the output changes each time.
+np.random.seed(42)
 print("\n\n=== Example: Leave-One-Out Sensitivity ===")
 
-# Simulate MR with one outlier
+# Simulate MR with one outlier. Note what the seeded run then shows: the
+# planted outlier rs0000001 shifts the estimate 32.5% when dropped and is
+# caught, but valid instrument rs0000008 shifts it 17.2% and is flagged too.
+# The 10% mark finds the real outlier and one false alarm out of seven valid
+# instruments, which is the honest lesson of the method.
 n_snps = 8
 
 # Most SNPs consistent

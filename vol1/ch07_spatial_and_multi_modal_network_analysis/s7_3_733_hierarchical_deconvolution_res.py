@@ -6,6 +6,10 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import scanpy as sc
+
+import matplotlib.pyplot as plt
+
 def hierarchical_deconvolution(adata_spatial, adata_sc, hierarchy_col='cell_type_hierarchy',
                               levels=['level1', 'level2', 'level3']):
     """

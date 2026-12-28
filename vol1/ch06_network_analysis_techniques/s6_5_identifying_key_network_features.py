@@ -6,6 +6,10 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import numpy as np
+import matplotlib.pyplot as plt
+import networkx as nx
+
 def annotate_network_features(G, pos=None, figsize=(12, 10)):
     """
     Highlight key network features with annotations.

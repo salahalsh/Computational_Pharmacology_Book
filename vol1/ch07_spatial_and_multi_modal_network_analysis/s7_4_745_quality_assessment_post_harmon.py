@@ -6,6 +6,10 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import scanpy as sc
+
+import matplotlib.pyplot as plt
+
 def assess_harmonization_quality(adata, batch_key='batch', cell_type_key='cell_type'):
     """
     Assess quality of batch correction comprehensively.

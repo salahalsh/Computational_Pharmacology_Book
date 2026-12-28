@@ -100,10 +100,17 @@ class MendelianRandomization:
         print(f"  95% CI: [{ci_lower:.4f}, {ci_upper:.4f}]")
         print(f"  P-value: {p_value:.4e}")
         
-        # Heterogeneity test (Cochran's Q)
+        # Heterogeneity test (Cochran's Q).
+        # The residuals are Wald ratios, so they must be weighted on that scale:
+        # w_j = 1/SE(ratio_j)^2 = beta_x_j^2 / SE_y_j^2, which is the same
+        # quantity the standard error above already uses. Weighting them with
+        # 1/SE_y^2 instead mixes the outcome scale with the ratio scale and
+        # inflates Q by roughly 1/beta_x^2, about 120-fold in this example,
+        # which drove I-squared to 100% whatever the data did.
         wald_ratios = self.beta_y / self.beta_x
         residuals = wald_ratios - beta_ivw
-        q_statistic = np.sum(weights * residuals**2)
+        ratio_weights = weights * self.beta_x**2
+        q_statistic = np.sum(ratio_weights * residuals**2)
         df = len(self.beta_x) - 1
         q_pvalue = 1 - stats.chi2.cdf(q_statistic, df)
         

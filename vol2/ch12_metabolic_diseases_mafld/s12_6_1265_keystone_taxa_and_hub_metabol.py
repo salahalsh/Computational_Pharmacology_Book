@@ -6,6 +6,9 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import pandas as pd
+import networkx as nx
+
 def rank_axis_nodes(M):
     # networkx reads `weight` as a DISTANCE when it finds shortest paths, and
     # the edge weight here is |rho|, a SIMILARITY. Passing it directly made a

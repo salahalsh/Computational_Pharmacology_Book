@@ -6,6 +6,9 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import numpy as np
+import matplotlib.pyplot as plt
+
 from statsmodels.sandbox.regression.gmm import IV2SLS
 from scipy.stats import pearsonr
 

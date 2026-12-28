@@ -6,6 +6,8 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import networkx as nx
+
 def validate_network_type(G, research_question):
     """
     Check if network type matches research question

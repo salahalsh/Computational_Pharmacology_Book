@@ -11,6 +11,8 @@
 # same session. No random number generator is used, and both centrality
 # measures below are exact, so the hub table is reproducible.
 
+import pandas as pd
+
 import networkx as nx
 
 # STRING-style PPI edges among intersection targets (illustrative high-confidence set)

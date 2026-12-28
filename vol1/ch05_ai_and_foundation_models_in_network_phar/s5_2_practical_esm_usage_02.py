@@ -6,6 +6,10 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import torch
+
+import numpy as np
+
 def get_residue_embeddings(sequence):
     """Extract per-residue embeddings"""
     inputs = tokenizer(sequence, return_tensors="pt")

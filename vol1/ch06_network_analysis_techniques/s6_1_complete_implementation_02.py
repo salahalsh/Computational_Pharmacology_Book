@@ -6,6 +6,10 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import numpy as np
+import matplotlib.pyplot as plt
+import networkx as nx
+
 def compute_centrality_metrics(G):
     """
     Compute all major centrality measures.

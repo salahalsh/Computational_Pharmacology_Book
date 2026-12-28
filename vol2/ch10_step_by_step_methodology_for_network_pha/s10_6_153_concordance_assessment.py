@@ -6,6 +6,8 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import numpy as np
+
 def assess_concordance(predictions, validations, threshold_pred=0.5, threshold_val=0.5):
     """
     Assess concordance between predictions and validations

@@ -6,6 +6,9 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import pandas as pd
+import networkx as nx
+
 def create_integrated_network(compound_targets, ppi_data, disease_genes, pathways):
     """
     Create comprehensive multi-layer network for network pharmacology

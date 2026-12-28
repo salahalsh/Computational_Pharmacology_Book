@@ -6,6 +6,8 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import torch
+
 def visualize_attention_weights(model, drug_graph):
     """Extract and visualize attention weights from GAT"""
     model.eval()

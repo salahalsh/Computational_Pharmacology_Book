@@ -7,6 +7,8 @@
 # package installs, and data inputs before running standalone.
 
 # Load best model
+import torch
+
 from torch_geometric.data import Batch
 
 model.load_state_dict(torch.load("best_model.pt"))

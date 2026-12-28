@@ -6,6 +6,9 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import numpy as np
+import matplotlib.pyplot as plt
+
 def demonstrate_simpsons_paradox():
     """
     Demonstrate Simpson's Paradox with a drug efficacy example.

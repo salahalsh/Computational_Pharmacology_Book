@@ -6,6 +6,9 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import numpy as np
+import matplotlib.pyplot as plt
+
 def plot_feature_importance(model, feature_names, title='Feature Importance'):
     """
     Plot feature importance from trained model.

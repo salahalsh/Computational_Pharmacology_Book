@@ -6,6 +6,10 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import os
+
+import pandas as pd
+
 def export_results(adata, ccc_results, domain_ccc, output_dir='./results'):
     """
     Export analysis results to files.

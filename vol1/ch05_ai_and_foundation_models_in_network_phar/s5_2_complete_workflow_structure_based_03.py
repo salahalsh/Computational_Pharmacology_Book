@@ -7,6 +7,9 @@
 # package installs, and data inputs before running standalone.
 
 # Load experimental PPI data (e.g., from STRING, BioGRID)
+import pandas as pd
+import networkx as nx
+
 exp_interactions = pd.read_csv("experimental_ppis.csv")  # Columns: protein1, protein2, score
 
 # Combine AlphaFold predictions + experimental data

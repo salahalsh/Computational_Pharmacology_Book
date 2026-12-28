@@ -6,6 +6,10 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
 def visualize_ccc_network(comm_network, top_n=20, min_strength=0.01, figsize=(12, 10)):
     """
     Visualize cell-cell communication network as chord diagram or network graph.

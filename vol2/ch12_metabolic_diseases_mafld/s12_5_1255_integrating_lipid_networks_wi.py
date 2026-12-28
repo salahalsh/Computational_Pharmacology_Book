@@ -7,6 +7,10 @@
 # package installs, and data inputs before running standalone.
 
 # ---- 1. Rule-based lipid -> enzyme mapping --------------------------------
+import numpy as np
+import pandas as pd
+import networkx as nx
+
 def map_lipid_to_enzymes(species, annotation):
     """Assign candidate enzymes to each lipid species from structural features.
     Rules are illustrative; a production version would use a curated

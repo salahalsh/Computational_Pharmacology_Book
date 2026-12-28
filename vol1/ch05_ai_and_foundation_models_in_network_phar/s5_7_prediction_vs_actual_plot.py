@@ -6,6 +6,11 @@
 # Illustrative teaching code extracted from the book. Adapt file paths,
 # package installs, and data inputs before running standalone.
 
+from sklearn.metrics import mean_squared_error
+from scipy.stats import pearsonr
+
+import matplotlib.pyplot as plt
+
 def plot_predictions(targets, predictions, title="Prediction vs. Actual"):
     """Plot predicted vs. actual affinities"""
     plt.figure(figsize=(8, 6))
