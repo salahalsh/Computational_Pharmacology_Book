@@ -24,17 +24,17 @@ def get_tcm_compounds():
         },
         'Palmatine': {
             'CID': 19009,
-            'SMILES': 'COc1cc2CCc3cc4c(cc3c2cc1OC)OCO4',
+            'SMILES': 'COC1=C(C2=C[N+]3=C(C=C2C=C1)C4=CC(=C(C=C4CC3)OC)OC)OC',
             'Content': 'Major (2-4%)'
         },
         'Coptisine': {
             'CID': 72322,
-            'SMILES': 'C1CN2Cc3ccc4c(c3C2=CC5=C1C=C6C(=C5)OCO6)OCO4',
+            'SMILES': 'C1C[N+]2=C(C=C3C=CC4=C(C3=C2)OCO4)C5=CC6=C(C=C51)OCO6',
             'Content': 'Moderate (1-2%)'
         },
         'Epiberberine': {
-            'CID': 72347,
-            'SMILES': 'COc1ccc2c(c1OC)C[N+]3=Cc4c(cc5c(c4)OCO5)C3Cc6cc2c(c(c6)OC)O',
+            'CID': 160876,
+            'SMILES': 'COC1=C(C=C2C(=C1)CC[N+]3=C2C=C4C=CC5=C(C4=C3)OCO5)OC',
             'Content': 'Minor (0.5-1%)'
         }
     }

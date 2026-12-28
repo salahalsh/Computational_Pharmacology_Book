@@ -19,5 +19,5 @@ text(sft$fitIndices[,1], sft$fitIndices[,2], labels = powers, cex = 0.9, col = "
 abline(h = 0.85, col = "red")  # Target: R² > 0.85
 
 # Typical choice: First power where R² > 0.85 and mean connectivity plateaus
-# Often β = 6-12 for RNA-seq data
+# Empirical fallback (WGCNA FAQ): 6-12 for unsigned or signed hybrid, 12-18 for signed
 beta <- 8  # Example choice

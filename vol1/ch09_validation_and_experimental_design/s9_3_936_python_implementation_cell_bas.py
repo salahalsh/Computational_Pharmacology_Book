@@ -607,7 +607,7 @@ print("  3. In Vitro (9.3): VALIDATED")
 print("     ✓ Cytotoxicity: IC50 = 2.5 μM (potent)")
 print("     ✓ Selectivity: SI = 18 (excellent)")
 print("     ✓ Migration: ↓ 75% (p<0.001)")
-print("     ✓ Proliferation: ↓ 72% (p<0.001)")
+print("     ✓ Proliferation: ↓ 74% (p<0.001)")
 print("     ✓ Apoptosis: ↑ 7.5-fold (p<0.001)")
 print("\n  → Ready for in vivo testing (Chapter 10)")
 

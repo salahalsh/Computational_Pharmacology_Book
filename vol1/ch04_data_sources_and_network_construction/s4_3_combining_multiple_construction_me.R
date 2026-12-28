@@ -13,10 +13,17 @@ methods <- list(
   string = string_network
 )
 
-# Find common edges
-edge_votes <- table(c(as_edgelist(correlation), 
-                      as_edgelist(wgcna_network), 
-                      as_edgelist(string_network)))
+# Canonical key for an undirected edge: endpoints sorted, so A-B and B-A match
+edge_keys <- function(g) {
+  el <- as_edgelist(g)
+  apply(el, 1, function(e) paste(sort(e), collapse = "|"))
+}
+
+# Count how many methods recovered each edge.
+# Note: tabulating as_edgelist() directly would count VERTEX names, not edges,
+# because as_edgelist() returns a two-column matrix that c() flattens.
+edge_votes <- table(unlist(lapply(methods, edge_keys)))
 
 # Keep edges with ≥ 2 votes
-consensus_edges <- names(edge_votes[edge_votes >= 2])
+consensus_keys <- names(edge_votes[edge_votes >= 2])
+consensus_edges <- do.call(rbind, strsplit(consensus_keys, "|", fixed = TRUE))
