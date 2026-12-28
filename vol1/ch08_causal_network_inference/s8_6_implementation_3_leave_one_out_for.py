@@ -84,7 +84,12 @@ def leave_one_out_sensitivity(beta_exposure, beta_outcome, se_exposure, se_outco
     
     # Identify influential SNPs
     max_change = loo_df['Pct_Change'].abs().max()
-    influential = loo_df[loo_df['Pct_Change'].abs() > 10]  # >10% change
+    # 10% is an arbitrary mark, not a test. Applied to eight valid instruments
+    # simulated as in the example below it flags at least one SNP in roughly one
+    # run in five, so a flag is a prompt to look at that variant, not grounds to
+    # drop it. Formal alternatives are Cochran's Q and MR-PRESSO's outlier test.
+    INFLUENTIAL_PCT = 10.0
+    influential = loo_df[loo_df['Pct_Change'].abs() > INFLUENTIAL_PCT]
     
     print(f"\n🎯 Sensitivity Results:")
     print(f"  Maximum change: {max_change:.1f}%")
@@ -104,6 +109,10 @@ def leave_one_out_sensitivity(beta_exposure, beta_outcome, se_exposure, se_outco
     return loo_df, beta_ivw_all
 
 # Example: Leave-one-out sensitivity
+
+# Seeded so the worked example is reproducible. Without this the simulated
+# SNP effects are redrawn on every run and the output changes each time.
+np.random.seed(42)
 print("\n\n=== Example: Leave-One-Out Sensitivity ===")
 
 # Simulate MR with one outlier

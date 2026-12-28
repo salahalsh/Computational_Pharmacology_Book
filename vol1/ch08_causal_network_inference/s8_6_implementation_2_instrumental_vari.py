@@ -56,14 +56,20 @@ def calculate_f_statistic(beta_exposure, se_exposure, n_samples):
     print(f"\n🎯 F-statistic: {f_stat:.2f}")
     
     print(f"\n💡 Interpretation:")
+    # F = 10 is a convention, not a point at which the bias stops. Weak-instrument
+    # bias grows smoothly as F falls and does not vanish above 10, and a high F
+    # says nothing about independence or exclusion, neither of which the data can
+    # check. The earlier version called the bias "negligible" above 10 and the
+    # instruments "weak" only below 5, which is not what this chapter argues.
     if f_stat > 10:
-        print(f"  ✓ Strong instruments (F > 10)")
-        print(f"    Bias negligible, valid MR inference")
+        print(f"  ✓ Above the conventional F > 10")
+        print(f"    Weak-instrument bias is small here but not zero, and instrument")
+        print(f"    strength says nothing about independence or exclusion")
     elif f_stat > 5:
         print(f"  • Moderate instruments (5 < F ≤ 10)")
-        print(f"    Some weak instrument bias, interpret cautiously")
+        print(f"    Appreciable weak-instrument bias; interpret cautiously")
     else:
-        print(f"  ⚠️  Weak instruments (F ≤ 5)")
+        print(f"  ⚠️  Well below the convention (F ≤ 5)")
         print(f"    Substantial bias (toward null in two-sample MR; toward the observational estimate in one-sample MR), invalid MR")
         print(f"    → Use stronger instruments or larger sample")
     
